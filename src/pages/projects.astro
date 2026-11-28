@@ -1,137 +1,118 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
-import { Image } from 'astro:assets';
-
-const selectedProjects = [
-    {
-        id: 'sqlterm',
-        name: 'SQLTerm',
-        objective: 'Consultar bases de datos desde un cliente SQL de terminal para SQL Server, MySQL y PostgreSQL.',
-        technology: 'Go; SQL Server, MySQL y PostgreSQL',
-        repository: 'https://github.com/dcaceresc/sqlterm',
-    },
-    {
-        id: 'sppb-exam',
-        name: 'SPPB Exam',
-        objective: 'Ofrecer soporte móvil para la evaluación de equilibrio, velocidad de marcha y levantarse de una silla mediante la batería SPPB.',
-        technology: 'Angular, Ionic y Capacitor',
-        repository: 'https://github.com/dcaceresc/SPPB-Exam',
-    },
-    {
-        id: 'pulso',
-        name: 'Pulso',
-        objective: 'Reproducir música de Spotify desde la terminal. Requiere una cuenta Spotify Premium.',
-        technology: 'Go, Soloist y Spotify Web API',
-        repository: 'https://github.com/dcaceresc/pulso',
-    },
-];
+import { projectCases, developmentCases } from "../data/projects";
+import ProjectLightbox from "../components/ProjectLightbox.astro";
+import ArrowUpRight from "../components/ArrowUpRight.astro";
+import GithubIcon from "../components/GithubIcon.astro";
+import "../styles/pages.css";
 ---
 
 <Layout>
-    <div class="w-full p-4 bg-white border border-gray-200 shadow-sm sm:p-8 dark:bg-gray-800 dark:border-gray-700 mb-8">
-        <h1 class="mb-5 text-3xl font-bold text-gray-900 dark:text-white">Proyectos</h1>
-        <p class="mb-6 text-gray-600 dark:text-gray-300">Una API con enlace público, herramientas de terminal y una aplicación móvil, junto con proyectos en desarrollo. Cada proyecto incluye su objetivo, tecnologías y código fuente.</p>
-
-        <article id="fake-gundam-wiki-api" class="flex flex-col gap-4 sm:flex-row mb-8 scroll-mt-8">
-            <div class="w-full sm:w-1/3">
-                <Image src="/projects/FakeGundamWikiAPI.png" alt="FakeGundamWikiAPI" class="rounded-lg shadow-md" width={450} height={253} />
-            </div>
-            <div class="w-full sm:w-2/3 text-gray-600 dark:text-gray-300">
-                <h2 class="text-xl font-semibold text-gray-900 dark:text-white">FakeGundamWikiAPI</h2>
-                <dl class="mt-2 space-y-2 text-sm">
-                    <div>
-                        <dt class="font-semibold">Objetivo</dt>
-                        <dd>Ofrecer una API REST didáctica con datos ficticios de Gundam para practicar el consumo de APIs y realizar pruebas en un entorno simulado.</dd>
-                    </div>
-                    <div>
-                        <dt class="font-semibold">Tecnología</dt>
-                        <dd>.NET 10</dd>
-                    </div>
-                </dl>
-                <a href="https://fakegundamwikiapi.onrender.com/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-blue-700 dark:text-blue-300 underline focus-visible:outline-2 focus-visible:outline-offset-4">Abrir FakeGundamWikiAPI (nueva pestaña)</a>
-                <a href="https://github.com/dcaceresc/FakeGundamWikiAPI" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 ml-4 text-blue-700 dark:text-blue-300 underline focus-visible:outline-2 focus-visible:outline-offset-4">Ver código en GitHub</a>
-            </div>
-        </article>
-
-        {selectedProjects.map((project) => (
-            <article id={project.id} class="flex flex-col gap-4 sm:flex-row mb-8 scroll-mt-8">
-                <div class="w-full text-gray-600 dark:text-gray-300">
-                    <h2 class="text-xl font-semibold text-gray-900 dark:text-white">{project.name}</h2>
-                    <dl class="mt-2 space-y-2 text-sm">
-                        <div>
-                            <dt class="font-semibold">Objetivo</dt>
-                            <dd>{project.objective}</dd>
-                        </div>
-                        <div>
-                            <dt class="font-semibold">Tecnologías</dt>
-                            <dd>{project.technology}</dd>
-                        </div>
-                    </dl>
-                    <a href={project.repository} target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-blue-700 dark:text-blue-300 underline focus-visible:outline-2 focus-visible:outline-offset-4">Ver código en GitHub</a>
-                </div>
-            </article>
-        ))}
-
-        <section aria-labelledby="projects-in-development" class="border-t border-gray-300 dark:border-gray-600 pt-6">
-            <h2 id="projects-in-development" class="mb-2 text-2xl font-bold text-gray-900 dark:text-white">Proyectos en desarrollo</h2>
-            <p class="mb-6 text-gray-600 dark:text-gray-300">Trabajo en curso, sin demo pública enlazada. Los objetivos describen lo que busca ofrecer cada proyecto, no funcionalidades terminadas.</p>
-            <article id="busca-tu-hobby" class="flex flex-col gap-4 sm:flex-row mb-8 scroll-mt-8">
-                <div class="w-full sm:w-1/3">
-                    <Image src="/projects/under-construction.png" alt="BuscaTuHobby: proyecto en desarrollo" class="rounded-lg shadow-md" width={450} height={253} />
-                </div>
-                <div class="w-full sm:w-2/3 text-gray-600 dark:text-gray-300">
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white">BuscaTuHobby</h3>
-                    <p class="mt-2 text-sm font-semibold">En desarrollo</p>
-                    <dl class="mt-2 space-y-2 text-sm">
-                        <div>
-                            <dt class="font-semibold">Objetivo</dt>
-                            <dd>Crear una aplicación para buscar y comparar precios de Gunplas y maquetas.</dd>
-                        </div>
-                        <div>
-                            <dt class="font-semibold">Tecnologías</dt>
-                            <dd>.NET 10 y Angular</dd>
-                        </div>
-                    </dl>
-                    <a href="https://github.com/dcaceresc/BuscaTuHobby" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-blue-700 dark:text-blue-300 underline focus-visible:outline-2 focus-visible:outline-offset-4">Ver código en GitHub</a>
-                </div>
-            </article>
-            <article id="deckhub" class="flex flex-col gap-4 sm:flex-row mb-8 scroll-mt-8">
-                <div class="w-full sm:w-1/3">
-                    <Image src="/projects/under-construction.png" alt="DeckHub: proyecto en desarrollo" class="rounded-lg shadow-md" width={450} height={253} />
-                </div>
-                <div class="w-full sm:w-2/3 text-gray-600 dark:text-gray-300">
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white">DeckHub</h3>
-                    <p class="mt-2 text-sm font-semibold">En desarrollo</p>
-                    <dl class="mt-2 space-y-2 text-sm">
-                        <div>
-                            <dt class="font-semibold">Objetivo</dt>
-                            <dd>Crear una plataforma para construir, organizar y compartir mazos de juegos de cartas coleccionables (TCG).</dd>
-                        </div>
-                        <div>
-                            <dt class="font-semibold">Tecnología</dt>
-                            <dd>Laravel</dd>
-                        </div>
-                    </dl>
-                    <a href="https://github.com/dcaceresc/deckHub" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-blue-700 dark:text-blue-300 underline focus-visible:outline-2 focus-visible:outline-offset-4">Ver código en GitHub</a>
-                </div>
-            </article>
-            <article id="tcg4fun" class="flex flex-col gap-4 sm:flex-row scroll-mt-8">
-                <div class="w-full text-gray-600 dark:text-gray-300">
-                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white">TCG4Fun</h3>
-                    <p class="mt-2 text-sm font-semibold">En desarrollo · Proyecto secundario</p>
-                    <dl class="mt-2 space-y-2 text-sm">
-                        <div>
-                            <dt class="font-semibold">Objetivo</dt>
-                            <dd>Desarrollar un sitio web sobre TCG. La estructura del código incluye acceso de usuarios, administración y blog.</dd>
-                        </div>
-                        <div>
-                            <dt class="font-semibold">Tecnologías</dt>
-                            <dd>Next.js, React, Supabase, PostgreSQL y Drizzle</dd>
-                        </div>
-                    </dl>
-                    <a href="https://github.com/dcaceresc/tcg4fun" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-blue-700 dark:text-blue-300 underline focus-visible:outline-2 focus-visible:outline-offset-4">Ver código en GitHub</a>
-                </div>
-            </article>
-        </section>
+  <div class="eng-page">
+    <div class="eng-intro">
+      <p class="eng-eyebrow">Proyectos</p>
+      <h1 id="projects-title">Proyectos con objetivo, stack y alcance</h1>
+      <p class="eng-lead">
+        Cada ficha describe qué problema busca resolver el proyecto, con qué tecnologías está construido y
+        dónde termina su alcance. El código y, cuando existe, la página pública están al final de cada ficha.
+      </p>
     </div>
+
+    {projectCases.map((project) => (
+      <article id={project.id} class="eng-case">
+        <div class={`eng-case-layout${project.image ? "" : " eng-case-layout--text"}`}>
+          {project.image && (
+            <div class="eng-case-media">
+              <a class="eng-zoom" href={project.image} data-lightbox data-caption={project.name} aria-label={`Ampliar imagen de ${project.name}`}>
+                <Image src={project.image} alt={project.imageAlt ?? project.name} width={450} height={253} />
+              </a>
+            </div>
+          )}
+          <div class="eng-case-body">
+            <div class="eng-case-head">
+              <h2>{project.name}</h2>
+              <span class="eng-type">{project.type}</span>
+            </div>
+            <p>{project.summary}</p>
+            <dl class="eng-facts">
+              <div>
+                <dt>Objetivo</dt>
+                <dd>{project.objective}</dd>
+              </div>
+              <div>
+                <dt>Tecnologías</dt>
+                <dd>{project.stack}</dd>
+              </div>
+              <div>
+                <dt>Alcance</dt>
+                <dd>{project.scope}</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+        <div class="eng-case-links">
+          <a href={project.repository} target="_blank" rel="noopener noreferrer">Ver código <GithubIcon /> <ArrowUpRight /></a>
+          {project.demo ? (
+            <a href={project.demo} target="_blank" rel="noopener noreferrer">Ver la página <ArrowUpRight /></a>
+          ) : (
+            <span class="eng-case-note">Sin página pública enlazada</span>
+          )}
+        </div>
+      </article>
+    ))}
+
+    <section class="eng-section" aria-labelledby="projects-in-development">
+      <div class="eng-section-head">
+        <span class="eng-section-number" aria-hidden="true">+</span>
+        <h2 id="projects-in-development">Proyectos en desarrollo</h2>
+      </div>
+      <p class="eng-section-intro">
+        Trabajo en curso, sin demo pública enlazada. Los objetivos describen lo que busca ofrecer cada
+        proyecto, no funcionalidades terminadas.
+      </p>
+      <div class="eng-development">
+        {developmentCases.map((project) => (
+          <article id={project.id} class="eng-case">
+            <div class={`eng-case-layout${project.image ? "" : " eng-case-layout--text"}`}>
+              {project.image && (
+                <div class="eng-case-media">
+                  <a class="eng-zoom" href={project.image} data-lightbox data-caption={project.name} aria-label={`Ampliar imagen de ${project.name}`}>
+                    <Image src={project.image} alt={project.imageAlt ?? project.name} width={450} height={253} />
+                  </a>
+                </div>
+              )}
+              <div class="eng-case-body">
+                <div class="eng-case-head">
+                  <h3>{project.name}</h3>
+                  <span class="eng-type">{project.type}</span>
+                </div>
+                <p class="eng-development-label">En desarrollo</p>
+                <p>{project.summary}</p>
+                <dl class="eng-facts">
+                  <div>
+                    <dt>Objetivo</dt>
+                    <dd>{project.objective}</dd>
+                  </div>
+                  <div>
+                    <dt>Tecnologías</dt>
+                    <dd>{project.stack}</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+            <div class="eng-case-links">
+              <a href={project.repository} target="_blank" rel="noopener noreferrer">Ver código <GithubIcon /> <ArrowUpRight /></a>
+              {project.demo ? (
+                <a href={project.demo} target="_blank" rel="noopener noreferrer">Ver la página <ArrowUpRight /></a>
+              ) : (
+                <span class="eng-case-note">Sin página pública enlazada</span>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+  <ProjectLightbox />
 </Layout>

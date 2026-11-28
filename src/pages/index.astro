@@ -1,41 +1,161 @@
 ---
 import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
+import { projectCases, developmentCases } from "../data/projects";
+import ProjectLightbox from "../components/ProjectLightbox.astro";
+import ArrowUpRight from "../components/ArrowUpRight.astro";
+import GithubIcon from "../components/GithubIcon.astro";
+import "../styles/pages.css";
 ---
 
 <Layout>
-  <section class="bg-white dark:bg-gray-800 mb-8" aria-labelledby="intro-title">
-    <div class="py-4 px-4 mx-auto max-w-screen-xl text-center lg:py-8">
-      <p class="mb-2 text-sm font-medium text-gray-600 lg:text-base dark:text-gray-300">Ingeniero Civil Informático</p>
-      <h1 id="intro-title" class="mb-4 text-4xl font-extrabold tracking-tight leading-none text-gray-900 md:text-5xl lg:text-6xl dark:text-white">Diego Cáceres</h1>
-      <h2 class="mb-4 text-3xl font-bold tracking-tight text-gray-900 md:text-4xl dark:text-white">Desarrollador Full Stack .NET</h2>
-      <p class="mx-auto mb-6 max-w-2xl text-lg text-gray-600 lg:text-xl dark:text-gray-300">
-        Desarrollo y mantengo aplicaciones web con .NET Framework, .NET Core y Angular.
-        Mi experiencia incluye sistemas de gestión académica y clínica e integración de datos.
-      </p>
-      <div class="flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-        <a href="/projects" class="inline-flex items-center justify-center rounded-lg bg-blue-700 px-5 py-3 font-medium text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus-visible:outline-blue-400">Ver proyectos</a>
-        <a href="/contact" class="inline-flex items-center justify-center rounded-lg border border-gray-400 px-5 py-3 font-medium text-gray-900 hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700 dark:border-gray-500 dark:text-white dark:hover:bg-gray-700 dark:focus-visible:outline-blue-400">Contactar</a>
+  <div class="eng-page eng-intro">
+    <p class="eng-eyebrow">Portafolio / Ingeniería con evidencia</p>
+    <h1 id="intro-title">Software para problemas concretos. <em>El stack es el medio.</em></h1>
+    <p class="eng-lead">
+      Soy Diego Cáceres, Ingeniero Civil Informático y desarrollador de software. Trabajo para que las
+      personas usen sistemas que les sirvan: entiendo el problema, elijo las herramientas y mantengo la solución.
+      Mi experiencia incluye sistemas de gestión académica y clínica e integración de datos, con .NET y
+      Angular entre las herramientas que uso.
+    </p>
+    <div class="eng-actions">
+      <a class="eng-primary" href="/projects">Ver proyectos</a>
+      <a href="/contact">Contactar</a>
+    </div>
+    <dl class="eng-scope">
+      <div>
+        <dt>Qué aporto</dt>
+        <dd>Entender el problema de quien usa el sistema y sostener la solución en el tiempo.</dd>
+      </div>
+      <div>
+        <dt>Cómo leo el trabajo</dt>
+        <dd>El stack es una decisión, no una identidad. Importan el objetivo, el alcance y los límites.</dd>
+      </div>
+    </dl>
+  </div>
+
+  <section class="eng-section" aria-labelledby="home-projects">
+    <div class="eng-section-head">
+      <span class="eng-section-number" aria-hidden="true">01</span>
+      <h2 id="home-projects">Trabajo que se puede explicar</h2>
+    </div>
+    <p class="eng-section-intro">
+      Cuatro proyectos con stack y alcance documentados. El detalle completo, junto con el trabajo en
+      desarrollo, está en la página de proyectos.
+    </p>
+    {projectCases.map((project) => (
+      <article class="eng-case">
+        <div class={`eng-case-layout${project.image ? "" : " eng-case-layout--text"}`}>
+          {project.image && (
+            <div class="eng-case-media">
+              <a class="eng-zoom" href={project.image} data-lightbox data-caption={project.name} aria-label={`Ampliar imagen de ${project.name}`}>
+                <Image src={project.image} alt={project.imageAlt ?? project.name} width={450} height={253} />
+              </a>
+            </div>
+          )}
+          <div class="eng-case-body">
+            <div class="eng-case-head">
+              <h3>{project.name}</h3>
+              <span class="eng-type">{project.type}</span>
+            </div>
+            <p>{project.summary}</p>
+            <dl class="eng-facts">
+              <div>
+                <dt>Stack</dt>
+                <dd>{project.stack}</dd>
+              </div>
+              <div>
+                <dt>Alcance</dt>
+                <dd>{project.scope}</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+        <div class="eng-case-links">
+          <a href={project.repository} target="_blank" rel="noopener noreferrer">Ver código <GithubIcon /> <ArrowUpRight /></a>
+          {project.demo ? (
+            <a href={project.demo} target="_blank" rel="noopener noreferrer">Ver la página <ArrowUpRight /></a>
+          ) : (
+            <span class="eng-case-note">Sin página pública enlazada</span>
+          )}
+        </div>
+      </article>
+    ))}
+    <div class="eng-development">
+      <h3>En desarrollo</h3>
+      <p>{developmentCases.length} proyectos en curso. Sus objetivos describen lo que buscan ofrecer, no funcionalidades terminadas.</p>
+      {developmentCases.map((project) => (
+        <article class="eng-case">
+          <div class="eng-case-head">
+            <h4>{project.name}</h4>
+            <span class="eng-type">{project.type}</span>
+          </div>
+          <p>{project.summary}</p>
+          <p class="eng-stack">{project.stack}</p>
+          <div class="eng-case-links">
+            <a href={project.repository} target="_blank" rel="noopener noreferrer">Ver código <GithubIcon /> <ArrowUpRight /></a>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="eng-actions">
+      <a href="/projects">Ver los siete proyectos</a>
+    </div>
+  </section>
+
+  <section class="eng-section" aria-labelledby="home-about">
+    <div class="eng-section-head">
+      <span class="eng-section-number" aria-hidden="true">02</span>
+      <h2 id="home-about">Acerca de mí</h2>
+    </div>
+    <div class="eng-experience">
+      <article>
+        <p class="eng-date">Experiencia</p>
+        <p>
+          He trabajado en el desarrollo, mantenimiento e integración de aplicaciones para educación y salud,
+          colaborando en pruebas y soporte a usuarios. Busco aportar mi experiencia en .NET a un equipo de desarrollo.
+        </p>
+      </article>
+      <article>
+        <p class="eng-date">Formación</p>
+        <p>Ingeniero Civil Informático, Universidad Católica del Maule. El certificado está disponible en la sección de experiencia.</p>
+      </article>
+    </div>
+    <div class="eng-scope">
+      <div>
+        <Image src="/me.jpg" alt="Foto de Diego Cáceres" width={300} height={400} />
+      </div>
+      <div>
+        <p>
+          Mi trayectoria profesional completa, con empleadores y fechas, está en
+          <a href="/work-experience">experiencia laboral</a>.
+        </p>
       </div>
     </div>
   </section>
 
-  <section class="bg-gray-100 dark:bg-gray-800 mb-8" aria-labelledby="about-title">
-    <div class="py-4 px-4 mx-auto max-w-screen-xl lg:py-8 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-      <div>
-        <h2 id="about-title" class="mb-4 text-3xl font-bold tracking-tight text-gray-900 md:text-4xl dark:text-white">Acerca de mí</h2>
-        <p class="mb-4 text-lg text-gray-600 dark:text-gray-300">
-          He trabajado en el desarrollo, mantenimiento e integración de aplicaciones para educación y salud,
-          colaborando en pruebas y soporte a usuarios.
-        </p>
-        <p class="text-lg text-gray-600 dark:text-gray-300">
-          Busco aportar mi experiencia en .NET a un equipo de desarrollo.
-          En este portafolio puedes conocer mis proyectos, mi trayectoria y las tecnologías con las que trabajo.
-        </p>
-      </div>
-      <div class="flex justify-center">
-        <Image src="/me.jpg" alt="Foto de Diego Cáceres" class="rounded-lg shadow-lg" width={300} height={400} />
-      </div>
+  <section class="eng-section" aria-labelledby="home-writing">
+    <div class="eng-section-head">
+      <span class="eng-section-number" aria-hidden="true">03</span>
+      <h2 id="home-writing">Escritura</h2>
+    </div>
+    <div class="eng-writing">
+      <p>
+        Explicar también forma parte del trabajo. En el blog publico artículos sobre tecnología, desarrollo
+        personal y experiencias profesionales.
+      </p>
+      <a href="/blog">Leer el blog</a>
     </div>
   </section>
+
+  <section class="eng-contact" aria-labelledby="home-contact">
+    <p class="eng-eyebrow">04 / Contacto</p>
+    <h2 id="home-contact">Conversemos sobre el trabajo.</h2>
+    <p>Si quieres conversar sobre un problema de software, este es mi correo de contacto.</p>
+    <span class="eng-email">diego.caceres.c@gmail.com</span>
+    <div class="eng-actions">
+      <a href="/contact">Ir a contacto</a>
+    </div>
+  </section>
+  <ProjectLightbox />
 </Layout>

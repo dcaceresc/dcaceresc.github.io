@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "chosen": "02-engineering.html",
+  "handoffs": {
+    "02-engineering.html": {
+      "status": "implemented",
+      "queued": false,
+      "sentAt": "2026-11-28T18:32:47.927Z",
+      "startedAt": "2026-11-28T18:32:51.583Z",
+      "implementedAt": "2026-11-28T21:34:18.860Z",
+      "feature": "odd/tasks/portfolio-ui-proposals.md",
+      "note": "Enlaces de código con la misma interfaz: «Ver código», icono de GitHub y flecha de salida; «Ver la página» mantiene su flecha.",
+      "previewUrl": "http://127.0.0.1:4322/"
+    }
+  }
+}

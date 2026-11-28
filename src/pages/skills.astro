@@ -1,40 +1,76 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import "../styles/pages.css";
 ---
 
 <Layout>
-    <div class="w-full p-4 bg-white border border-gray-200 shadow-sm sm:p-8 dark:bg-gray-800 dark:border-gray-700 mb-8">
-        <h1 class="mb-5 text-3xl font-bold text-gray-900 dark:text-white">Habilidades técnicas</h1>
-        <p class="mb-6 text-gray-600 dark:text-gray-300">Tecnologías de trabajo y proyectos relacionados. Los enlaces distinguen los proyectos en desarrollo; las demás herramientas se presentan sin un caso público asociado.</p>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <section class="p-4 bg-gray-100 text-gray-700 rounded-lg shadow-sm dark:bg-gray-700 dark:text-gray-300">
-                <h2 class="text-lg font-bold text-gray-900 dark:text-white">.NET (Framework/Core)</h2>
-                <p class="mt-2">Desarrollo de aplicaciones con .NET.</p>
-                <a href="https://github.com/dcaceresc/FakeGundamWikiAPI" class="inline-block mt-2 text-blue-700 dark:text-blue-300 underline focus-visible:outline-2 focus-visible:outline-offset-4">FakeGundamWikiAPI — .NET 10</a>
-            </section>
-            <section class="p-4 bg-gray-100 text-gray-700 rounded-lg shadow-sm dark:bg-gray-700 dark:text-gray-300">
-                <h2 class="text-lg font-bold text-gray-900 dark:text-white">SQL</h2>
-                <p class="mt-2">Gestión de bases de datos con SQL Server, MySQL y PostgreSQL.</p>
-                <a href="https://github.com/dcaceresc/sqlterm" class="inline-block mt-2 text-blue-700 dark:text-blue-300 underline focus-visible:outline-2 focus-visible:outline-offset-4">SQLTerm — Cliente SQL de terminal escrito en Go para SQL Server, MySQL y PostgreSQL.</a>
-            </section>
-            <section class="p-4 bg-gray-100 text-gray-700 rounded-lg shadow-sm dark:bg-gray-700 dark:text-gray-300">
-                <h2 class="text-lg font-bold text-gray-900 dark:text-white">Angular</h2>
-                <p class="mt-2">Desarrollo de interfaces web con Angular.</p>
-                <a href="https://github.com/dcaceresc/BuscaTuHobby" class="inline-block mt-2 text-blue-700 dark:text-blue-300 underline focus-visible:outline-2 focus-visible:outline-offset-4">BuscaTuHobby — En desarrollo</a>
-            </section>
-            <section class="p-4 bg-gray-100 text-gray-700 rounded-lg shadow-sm dark:bg-gray-700 dark:text-gray-300">
-                <h2 class="text-lg font-bold text-gray-900 dark:text-white">Git</h2>
-                <p class="mt-2">Control de versiones con GitHub y Bitbucket.</p>
-            </section>
-            <section class="p-4 bg-gray-100 text-gray-700 rounded-lg shadow-sm dark:bg-gray-700 dark:text-gray-300">
-                <h2 class="text-lg font-bold text-gray-900 dark:text-white">Laravel</h2>
-                <p class="mt-2">Desarrollo de aplicaciones web con Laravel.</p>
-                <a href="https://github.com/dcaceresc/deckHub" class="inline-block mt-2 text-blue-700 dark:text-blue-300 underline focus-visible:outline-2 focus-visible:outline-offset-4">DeckHub — En desarrollo</a>
-            </section>
-            <section class="p-4 bg-gray-100 text-gray-700 rounded-lg shadow-sm dark:bg-gray-700 dark:text-gray-300">
-                <h2 class="text-lg font-bold text-gray-900 dark:text-white">JavaScript/TypeScript</h2>
-                <p class="mt-2">Desarrollo web con JavaScript y TypeScript.</p>
-            </section>
-        </div>
+  <div class="eng-page">
+    <div class="eng-intro">
+      <p class="eng-eyebrow">Habilidades</p>
+      <h1>Habilidades técnicas</h1>
+      <p class="eng-lead">Tecnologías de trabajo y proyectos relacionados. Los enlaces llevan a los repositorios y señalan los proyectos en desarrollo. Algunas herramientas, como Bitbucket, no tienen un caso público asociado.</p>
     </div>
+
+    <div class="eng-grid">
+      <section class="eng-card">
+        <h2>.NET (Framework/Core)</h2>
+        <p >Desarrollo de aplicaciones con C# y .NET.</p>
+        <a href="https://github.com/dcaceresc/FakeGundamWikiAPI" >FakeGundamWikiAPI — .NET 10</a>
+      </section>
+      <section class="eng-card">
+        <h2>SQL</h2>
+        <p >Gestión de bases de datos con SQL Server, MySQL y PostgreSQL.</p>
+        <a href="https://github.com/dcaceresc/sqlterm" >SQLTerm — Cliente SQL de terminal escrito en Go para SQL Server, MySQL y PostgreSQL.</a>
+      </section>
+      <section class="eng-card">
+        <h2>Angular</h2>
+        <p >Desarrollo de interfaces web con Angular.</p>
+        <a href="https://github.com/dcaceresc/BuscaTuHobby" >BuscaTuHobby — En desarrollo</a>
+      </section>
+      <section class="eng-card">
+        <h2>Git</h2>
+        <p >Control de versiones con GitHub y Bitbucket.</p>
+      </section>
+      <section class="eng-card">
+        <h2>Laravel</h2>
+        <p >Desarrollo de aplicaciones web con PHP y Laravel.</p>
+        <a href="https://github.com/dcaceresc/deckHub" >DeckHub — En desarrollo</a>
+      </section>
+      <section class="eng-card">
+        <h2>JavaScript/TypeScript</h2>
+        <p >Desarrollo web con JavaScript y TypeScript.</p>
+      </section>
+      <section class="eng-card">
+        <h2>Go</h2>
+        <p >Herramientas de terminal con Go: SQLTerm y Pulso.</p>
+        <a href="https://github.com/dcaceresc/sqlterm" >SQLTerm — Código en GitHub</a>
+        <a href="https://github.com/dcaceresc/pulso" >Pulso — Código en GitHub</a>
+      </section>
+      <section class="eng-card">
+        <h2>Ionic y Capacitor</h2>
+        <p >Aplicación móvil con Angular, Ionic y Capacitor en SPPB Exam.</p>
+        <a href="https://github.com/dcaceresc/SPPB-Exam" >SPPB Exam — Código en GitHub</a>
+      </section>
+      <section class="eng-card">
+        <h2>React y Next.js</h2>
+        <p >Desarrollo de interfaces web con React y Next.js en TCG4Fun.</p>
+        <a href="https://github.com/dcaceresc/tcg4fun" >TCG4Fun — En desarrollo</a>
+      </section>
+      <section class="eng-card">
+        <h2>Supabase y Drizzle</h2>
+        <p >Acceso a datos en PostgreSQL con Supabase y Drizzle en TCG4Fun.</p>
+        <a href="https://github.com/dcaceresc/tcg4fun" >TCG4Fun — En desarrollo</a>
+      </section>
+      <section class="eng-card">
+        <h2>Integración de APIs</h2>
+        <p >Integración de Spotify Web API y Soloist en Pulso.</p>
+        <a href="https://github.com/dcaceresc/pulso" >Pulso — Código en GitHub</a>
+      </section>
+      <section class="eng-card">
+        <h2>Astro y Tailwind CSS</h2>
+        <p >Construcción de este portafolio con Astro y Tailwind CSS.</p>
+        <a href="https://github.com/dcaceresc/dcaceresc.github.io" >Portafolio — Código en GitHub</a>
+      </section>
+    </div>
+  </div>
 </Layout>

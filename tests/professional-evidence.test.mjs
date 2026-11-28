@@ -21,7 +21,7 @@ test('projects lead with the existing API and separate unfinished work', () => {
     const article = articles.find((html) => html.includes(`>${name}</h3>`));
     assert.ok(article?.includes(technology), name);
     assert.ok(article.includes('En desarrollo'), name);
-    assert.ok(/>Ver código en GitHub<\/a>/.test(article), `${name} links source, not a claimed demo`);
+    assert.ok(/href="https:\/\/github\.com\/dcaceresc\/[a-zA-Z0-9-]+"[^>]*target="_blank"[\s\S]*?>\s*Ver código/.test(article), `${name} links source, not a claimed demo`);
   }
 });
 
@@ -121,6 +121,42 @@ test('SQL skill retains its engines and links the Go terminal client SQLTerm', (
     assert.ok(rel.includes('noopener') && rel.includes('noreferrer'), 'safe new-tab link');
   }
 });
+
+test('skills retain the six original cards, statuses and compact layout', () => {
+  const sections = [...skills.matchAll(/<section\b[^>]*>[\s\S]*?<\/section>/g)].map(([html]) => html);
+  const headings = sections.map((html) => text(html.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/)[1]));
+  assert.equal(sections.length, 12);
+  assert.equal(new Set(headings).size, 12, 'unique skill headings');
+  assert.deepEqual(headings.slice(0, 6), ['.NET (Framework/Core)', 'SQL', 'Angular', 'Git', 'Laravel', 'JavaScript/TypeScript']);
+  assert.match(skills, /class="eng-grid"/);
+  for (const section of sections) {
+    assert.match(section, /class="eng-card"/);
+  }
+  for (const [index, label] of [[0, 'FakeGundamWikiAPI — .NET 10'], [2, 'BuscaTuHobby — En desarrollo'], [4, 'DeckHub — En desarrollo']]) {
+    assert.ok(text(sections[index]).includes(label), label);
+  }
+});
+
+for (const [heading, technologies, repositories, development] of [
+  ['Go', ['Go', 'SQLTerm', 'Pulso'], ['sqlterm', 'pulso'], false],
+  ['Ionic y Capacitor', ['Ionic', 'Capacitor', 'SPPB Exam'], ['SPPB-Exam'], false],
+  ['React y Next.js', ['React', 'Next.js', 'TCG4Fun'], ['tcg4fun'], true],
+  ['Supabase y Drizzle', ['Supabase', 'Drizzle', 'PostgreSQL', 'TCG4Fun'], ['tcg4fun'], true],
+  ['Integración de APIs', ['Spotify Web API', 'Soloist', 'Pulso'], ['pulso'], false],
+  ['Astro y Tailwind CSS', ['Astro', 'Tailwind CSS', 'portafolio'], ['dcaceresc.github.io'], false],
+]) {
+  test(`skill ${heading} connects documented technologies to their source and status`, () => {
+    const sections = [...skills.matchAll(/<section\b[^>]*>[\s\S]*?<\/section>/g)].map(([html]) => html);
+    const section = sections.find((html) => text(html.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/)[1]) === heading);
+    assert.ok(section, `missing skill: ${heading}`);
+    for (const technology of technologies) assert.ok(text(section).includes(technology), technology);
+    const links = [...section.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+    assert.deepEqual(links.map(([, href]) => href), repositories.map((repo) => `https://github.com/dcaceresc/${repo}`));
+    for (const [, , body] of links) assert.ok(text(body).length > 3, 'meaningful source link text');
+    assert.equal(text(section).includes('En desarrollo'), development, 'documented development status');
+    assert.doesNotMatch(text(section), /experto|producción|validación clínica|publicad[oa]|completad[oa]/i);
+  });
+}
 
 test('each professional page has one main heading and ordered section headings', () => {
   for (const [name, html] of Object.entries({ projects, experience, skills })) {

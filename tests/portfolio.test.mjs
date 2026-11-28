@@ -13,7 +13,9 @@ const pages = readdirSync('dist', { recursive: true })
   .filter((file) => file.endsWith('index.html'));
 
 test('home presents .NET experience for hiring without consultancy copy', () => {
-  assert.match(home, /Desarrollador Full Stack \.NET/);
+  assert.match(home, /problemas concretos/, 'profile leads with the problem, not the stack');
+  assert.match(home, /El stack es el medio/);
+  assert.doesNotMatch(home, /Desarrollador Full Stack/);
   assert.match(home, /gestión académica y clínica/);
   assert.doesNotMatch(home, /¿Todavía dependes de Excel|Mi misión es catalizar/);
   assert.match(home, /alt="Foto de Diego Cáceres"/);
@@ -56,6 +58,13 @@ test('technical skill links point directly to their respective GitHub repositori
     'https://github.com/dcaceresc/sqlterm',
     'https://github.com/dcaceresc/BuscaTuHobby',
     'https://github.com/dcaceresc/deckHub',
+    'https://github.com/dcaceresc/sqlterm',
+    'https://github.com/dcaceresc/pulso',
+    'https://github.com/dcaceresc/SPPB-Exam',
+    'https://github.com/dcaceresc/tcg4fun',
+    'https://github.com/dcaceresc/tcg4fun',
+    'https://github.com/dcaceresc/pulso',
+    'https://github.com/dcaceresc/dcaceresc.github.io',
   ]);
 });
 

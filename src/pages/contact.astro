@@ -1,22 +1,41 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import "../styles/pages.css";
 ---
 
 <Layout>
+  <div class="eng-page">
+    <div class="eng-intro">
+      <p class="eng-eyebrow">Contacto</p>
+      <h1 id="contact-title">Conversemos sobre el trabajo</h1>
+      <p class="eng-lead">
+        Si quieres conversar sobre un problema de software o comentar alguno de los proyectos,
+        puedes escribirme por correo.
+      </p>
+    </div>
 
-    
-     
-    <section class="bg-white dark:bg-gray-800">
-        <div class="py-8 px-4 mx-auto max-w-screen-xl text-center lg:py-16">
-            <h1 class="mb-4 text-4xl font-extrabold tracking-tight leading-none text-gray-900 md:text-5xl lg:text-6xl dark:text-white">Contactame</h1>
-            <p class="mb-8 text-lg font-normal text-gray-500 lg:text-xl sm:px-16 lg:px-48 dark:text-gray-400">No dude en ponerse en contacto si tiene alguna pregunta o simplemente desea saludar. Estoy comprometido a responder lo más pronto posible. ¡Es un placer mantenernos en contacto!</p>
-            <div class="flex justify-center">
-                <a href="mailto:diego.caceres.c@gmail.com" class="inline-flex justify-center items-center py-3 px-5 text-base font-medium text-center text-white rounded-lg bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-900">
-                    Contactame
-                </a>
-            </div>
-        </div>
+    <section class="eng-contact" aria-labelledby="contact-email">
+      <p class="eng-eyebrow">Correo</p>
+      <h2 id="contact-email">Escríbeme</h2>
+      <p>Respondo a las consultas que llegan a esta dirección.</p>
+      <a class="eng-email" href="mailto:diego.caceres.c@gmail.com">diego.caceres.c@gmail.com</a>
+      <div class="eng-actions">
+        <a class="eng-primary" href="mailto:diego.caceres.c@gmail.com">Escribir un correo</a>
+      </div>
     </section>
 
-
+    <section class="eng-section" aria-labelledby="contact-profiles">
+      <div class="eng-section-head">
+        <span class="eng-section-number" aria-hidden="true">+</span>
+        <h2 id="contact-profiles">Perfiles públicos</h2>
+      </div>
+      <div class="eng-writing">
+        <p>El código de los proyectos y mi actividad profesional también están disponibles en estos perfiles.</p>
+        <div class="eng-actions">
+          <a href="https://github.com/dcaceresc" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/dcaceresc/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </div>
 </Layout>
