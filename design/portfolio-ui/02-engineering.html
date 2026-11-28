@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Diego Cáceres · Ingeniería con evidencia</title>
+  <style>
+    :root {
+      --bg: #101e30;
+      --surface: #172a40;
+      --text: #edf4fa;
+      --muted: #b4c5d8;
+      --cyan: #80deea;
+      --mint: #a0e8cf;
+      --line: #40566e;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "Segoe UI Mono", monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 1.5rem; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.65 var(--sans); }
+    a { color: var(--cyan); text-underline-offset: .25em; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid var(--mint); outline-offset: 5px; }
+    h1, h2, h3, p, dl, figure { margin: 0; }
+    h1, h2, h3, nav a, .stack { overflow-wrap: anywhere; }
+    h1 { font-size: clamp(2.5rem, 5vw, 4.4rem); line-height: 1.07; letter-spacing: -.055em; }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.15rem); line-height: 1.2; letter-spacing: -.035em; }
+    h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -.02em; }
+    p + p { margin-top: .8rem; }
+    .skip { position: absolute; left: 1rem; top: -10rem; z-index: 2; padding: .75rem 1rem; background: var(--mint); color: var(--bg); }
+    .skip:focus { top: 1rem; }
+    .layout { display: grid; grid-template-columns: 19rem minmax(0, 1fr); max-width: 90rem; margin-inline: auto; }
+    .rail { padding: 3.5rem 2rem; border-right: 1px solid var(--line); }
+    .rail-inner { position: sticky; top: 3rem; }
+    .monogram { display: inline-flex; width: 3rem; min-height: 3rem; align-items: center; justify-content: center; border: 1px solid var(--cyan); color: var(--cyan); font-family: var(--mono); }
+    .identity { margin-top: 1.5rem; font-size: 1.35rem; font-weight: 700; }
+    .role { color: var(--mint); font-family: var(--mono); font-size: .875rem; }
+    .qualification { margin-top: .75rem; color: var(--muted); font-size: .9rem; }
+    .nav-label { margin-top: 2.75rem; color: var(--muted); font: .75rem/1.5 var(--mono); text-transform: uppercase; letter-spacing: .12em; }
+    nav ul { list-style: none; padding: 0; margin: .75rem 0 0; }
+    nav a { display: flex; gap: 1rem; align-items: center; min-height: 44px; padding: .5rem 0; text-decoration: none; color: var(--text); }
+    nav a:hover { color: var(--cyan); text-decoration: underline; }
+    nav span { color: var(--cyan); font: .75rem var(--mono); }
+    .rail-note { margin-top: 2.5rem; color: var(--muted); font-size: .8rem; max-width: 24ch; }
+    main { min-width: 0; padding: 3.5rem clamp(1.5rem, 5vw, 5rem) 2rem; }
+    .eyebrow { color: var(--cyan); font: .75rem/1.6 var(--mono); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 1.25rem; }
+    .intro { max-width: 44rem; }
+    .intro h1 em { font-style: normal; color: var(--mint); }
+    .lead { color: var(--muted); font-size: 1.125rem; margin-top: 1.5rem; max-width: 53ch; }
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-top: 1.75rem; align-items: center; }
+    .actions a { display: inline-flex; min-height: 44px; align-items: center; padding: .65rem 0; }
+    .actions .primary { background: var(--cyan); color: var(--bg); padding-inline: 1.25rem; font-weight: 700; text-decoration: none; }
+    .actions .primary:hover { text-decoration: underline; }
+    .scope { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding-block: 1.5rem; margin-top: 2.5rem; border-block: 1px solid var(--line); }
+    .scope dt { color: var(--muted); font: .75rem/1.6 var(--mono); margin-bottom: .4rem; }
+    .scope dd { margin: 0; font-size: .95rem; }
+    section { margin-top: 4rem; scroll-margin-top: 1.5rem; }
+    .section-heading { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.75rem; }
+    .section-number { color: var(--cyan); font: .8rem var(--mono); }
+    .section-intro { color: var(--muted); margin: -1rem 0 1.75rem; max-width: 60ch; }
+    .case { padding-block: 1.75rem; border-top: 1px solid var(--line); }
+    .case-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; margin-bottom: .85rem; }
+    .type { color: var(--mint); font: .75rem/1.5 var(--mono); }
+    .case > p { max-width: 62ch; }
+    .facts { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: .6rem 1rem; margin-top: 1rem; font-size: .9rem; }
+    .facts dt { color: var(--muted); }
+    .facts dd { margin: 0; }
+    details { margin-top: 1rem; }
+    summary { color: var(--cyan); cursor: pointer; min-height: 44px; padding-block: .6rem; width: fit-content; }
+    details p { color: var(--muted); font-size: .9rem; max-width: 60ch; padding: .5rem 0 .5rem 1rem; border-left: 2px solid var(--line); }
+    .development { background: var(--surface); padding: 1.5rem; margin-top: 1rem; }
+    .development > h3 { color: var(--mint); margin-bottom: .5rem; }
+    .development > p { color: var(--muted); font-size: .9rem; }
+    .development article { padding-top: 1.5rem; margin-top: 1.5rem; border-top: 1px solid var(--line); }
+    .development article p { font-size: .95rem; margin-top: .5rem; }
+    .stack { color: var(--muted); font-family: var(--mono); font-size: .8rem !important; }
+    .experience { border-left: 2px solid var(--line); padding-left: 1.5rem; }
+    .experience article + article { margin-top: 2rem; }
+    .date { color: var(--mint); font: .8rem/1.7 var(--mono); margin-bottom: .4rem; }
+    .experience p:not(.date) { color: var(--muted); margin-top: .6rem; }
+    .writing { border-top: 1px solid var(--line); padding-top: 1.25rem; }
+    .writing p { color: var(--muted); max-width: 60ch; }
+    .writing a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .5rem; }
+    .contact { background: var(--surface); padding: 2rem; }
+    .contact p { color: var(--muted); margin-top: 1rem; }
+    .email { display: block; color: var(--mint); font-size: clamp(1rem, 2vw, 1.35rem); overflow-wrap: anywhere; margin-top: 1.25rem; user-select: text; }
+    .contact small { display: block; margin-top: 1rem; color: var(--muted); }
+    footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
+    footer a { display: inline-flex; align-items: center; min-height: 44px; }
+    @media (max-width: 60rem) {
+      .layout { display: block; }
+      .rail { padding: 1.5rem; border-right: 0; border-bottom: 1px solid var(--line); }
+      .rail-inner { position: static; }
+      .monogram, .qualification, .rail-note { display: none; }
+      .identity { margin: 0; font-size: 1.125rem; }
+      .nav-label { margin-top: 1.25rem; }
+      nav ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem 1rem; margin-top: .5rem; }
+      nav a { padding: .6rem 0; gap: .6rem; }
+      main { padding: 2.5rem 1.5rem 1.5rem; }
+      .intro { max-width: none; }
+      .scope { gap: 1.25rem; }
+      section { margin-top: 3rem; }
+    }
+    @media (max-width: 30rem) {
+      .scope { grid-template-columns: 1fr; }
+      .facts { grid-template-columns: 1fr; gap: .2rem; }
+      .facts dd + dt { margin-top: .6rem; }
+      .contact, .development { padding: 1.25rem; }
+      .section-heading { gap: .75rem; }
+    }
+    @media (max-width: 20rem) {
+      nav ul { grid-template-columns: 1fr; }
+      main, .rail { padding-inline: 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <div class="layout">
+    <header class="rail">
+      <div class="rail-inner">
+        <span class="monogram" aria-hidden="true">DC</span>
+        <p class="identity">Diego Cáceres</p>
+        <p class="role">Full Stack .NET</p>
+        <p class="qualification">Ingeniero Civil Informático</p>
+        <p class="nav-label">En esta página</p>
+        <nav aria-label="Índice del portafolio">
+          <ul>
+            <li><a href="#proyectos"><span aria-hidden="true">01</span>Proyectos</a></li>
+            <li><a href="#trayectoria"><span aria-hidden="true">02</span>Trayectoria</a></li>
+            <li><a href="#escritura"><span aria-hidden="true">03</span>Notas técnicas</a></li>
+            <li><a href="#contacto"><span aria-hidden="true">04</span>Contacto</a></li>
+          </ul>
+        </nav>
+        <p class="rail-note">Un perfil técnico se entiende mejor cuando se puede revisar su trabajo.</p>
+      </div>
+    </header>
+    <main id="contenido" tabindex="-1">
+      <div class="intro">
+        <p class="eyebrow">Portafolio / Ingeniería con evidencia</p>
+        <h1>Desarrollo con .NET.<br><em>Contexto en cada decisión.</em></h1>
+        <p class="lead">Soy Diego Cáceres, Ingeniero Civil Informático y desarrollador Full Stack .NET. Desarrollo y mantengo software con .NET y Angular, con experiencia en sistemas académicos, clínicos e integración de datos.</p>
+        <div class="actions">
+          <a class="primary" href="#proyectos">Explorar proyectos <span aria-hidden="true">&nbsp;↓</span></a>
+          <a href="#contacto">Ir a contacto</a>
+        </div>
+        <dl class="scope">
+          <div><dt>QUÉ APORTO</dt><dd>Desarrollo y mantenimiento, desde la lógica de backend hasta la interfaz.</dd></div>
+          <div><dt>CÓMO LEER ESTE TRABAJO</dt><dd>Objetivo, tecnología y alcance. Sin métricas que no pueda respaldar.</dd></div>
+        </dl>
+      </div>
+      <section id="proyectos" aria-labelledby="titulo-proyectos">
+        <div class="section-heading"><span class="section-number" aria-hidden="true">01</span><h2 id="titulo-proyectos">Trabajo que se puede explicar</h2></div>
+        <p class="section-intro">Cuatro proyectos para explorar capacidades distintas. Las fichas describen su alcance; no son demostraciones en vivo.</p>
+        <article class="case">
+          <div class="case-head"><h3>FakeGundamWikiAPI</h3><span class="type">Backend / API REST</span></div>
+          <p>Una API REST didáctica para aprender con un dominio concreto: el universo Gundam.</p>
+          <dl class="facts"><dt>Objetivo</dt><dd>Aprendizaje mediante una API REST.</dd><dt>Stack</dt><dd>.NET 10</dd><dt>Alcance</dt><dd>Proyecto educativo; no se presenta como un servicio de producción.</dd></dl>
+          <details><summary>Leer la nota de alcance</summary><p>El valor de esta ficha está en el objetivo didáctico. No se atribuyen cifras de uso, disponibilidad ni despliegue verificado.</p></details>
+        </article>
+        <article class="case">
+          <div class="case-head"><h3>SQLTerm</h3><span class="type">Herramienta / Terminal</span></div>
+          <p>Un cliente SQL en terminal para trabajar con distintos motores de bases de datos.</p>
+          <dl class="facts"><dt>Objetivo</dt><dd>Consultar bases de datos desde la terminal.</dd><dt>Stack</dt><dd>Go · SQL Server · MySQL · PostgreSQL</dd><dt>Alcance</dt><dd>Cliente de terminal, no una interfaz web.</dd></dl>
+        </article>
+        <article class="case">
+          <div class="case-head"><h3>SPPB Exam</h3><span class="type">Aplicación / Evaluación física</span></div>
+          <p>Una aplicación de apoyo a la evaluación física SPPB.</p>
+          <dl class="facts"><dt>Objetivo</dt><dd>Apoyar el proceso de evaluación física.</dd><dt>Stack</dt><dd>Angular · Ionic · Capacitor</dd><dt>Alcance</dt><dd>No se afirma validación clínica ni publicación en tiendas.</dd></dl>
+        </article>
+        <article class="case">
+          <div class="case-head"><h3>Pulso</h3><span class="type">Integración / Música</span></div>
+          <p>Un proyecto que conecta Go y Soloist con Spotify Web API.</p>
+          <dl class="facts"><dt>Objetivo</dt><dd>Integración con el ecosistema de Spotify.</dd><dt>Stack</dt><dd>Go · Soloist · Spotify Web API</dd><dt>Límite</dt><dd>Requiere Spotify Premium.</dd></dl>
+        </article>
+        <div class="development">
+          <h3>Trabajo en desarrollo</h3>
+          <p>Estos proyectos todavía están en construcción; no se presentan como productos terminados.</p>
+          <article><div class="case-head"><h3>BuscaTuHobby</h3><span class="type">En desarrollo</span></div><p>Comparación de precios de Gunplas y maquetas.</p><p class="stack">.NET 10 · Angular</p></article>
+          <article><div class="case-head"><h3>DeckHub</h3><span class="type">En desarrollo</span></div><p>Proyecto centrado en mazos de juegos de cartas coleccionables (TCG).</p><p class="stack">Laravel</p></article>
+          <article><div class="case-head"><h3>TCG4Fun</h3><span class="type">En desarrollo · Secundario</span></div><p>Un proyecto secundario relacionado con juegos de cartas coleccionables.</p><p class="stack">Next.js · React · Supabase · PostgreSQL · Drizzle</p></article>
+        </div>
+      </section>
+      <section id="trayectoria" aria-labelledby="titulo-trayectoria">
+        <div class="section-heading"><span class="section-number" aria-hidden="true">02</span><h2 id="titulo-trayectoria">Experiencia y contexto</h2></div>
+        <p class="section-intro">La trayectoria aporta contexto al desarrollo y mantenimiento de sistemas, además del trabajo personal que muestran los proyectos.</p>
+        <div class="experience">
+          <article><p class="date">Octubre 2021–Actualidad, según el sitio</p><h3>Universidad de Chile / FEN</h3><p>Contexto de experiencia en sistemas académicos e integración de datos.</p></article>
+          <article><p class="date">Agosto 2015–Septiembre 2021</p><h3>Hospital Clínico Universidad de Chile</h3><p>Contexto de experiencia en sistemas clínicos.</p></article>
+        </div>
+      </section>
+      <section id="escritura" aria-labelledby="titulo-escritura">
+        <div class="section-heading"><span class="section-number" aria-hidden="true">03</span><h2 id="titulo-escritura">Notas técnicas</h2></div>
+        <div class="writing"><p>Explicar también forma parte del trabajo. En esta propuesta, la escritura acompaña cada caso: qué busca resolver, con qué herramientas y dónde termina su alcance.</p><p>No se incluye un catálogo de artículos sin publicaciones verificadas. La nota de FakeGundamWikiAPI es una primera lectura dentro de esta página.</p><a href="#proyectos">Leer los casos y sus límites <span aria-hidden="true">&nbsp;↑</span></a></div>
+      </section>
+      <section class="contact" id="contacto" aria-labelledby="titulo-contacto">
+        <p class="eyebrow">04 / Contacto</p>
+        <h2 id="titulo-contacto">Conversemos sobre el trabajo.</h2>
+        <p>Si estás evaluando un perfil Full Stack .NET, este es mi correo de contacto.</p>
+        <span class="email">diego.caceres.c@gmail.com</span>
+        <small>Texto seleccionable para copiar. Este prototipo no envía mensajes ni abre servicios externos.</small>
+      </section>
+      <footer><p>Diego Cáceres · Propuesta 02 / Ingeniería con evidencia</p><a href="#contenido">Volver al inicio</a></footer>
+    </main>
+  </div>
+</body>
+</html>
