@@ -6,7 +6,7 @@ import test from 'node:test';
 const navigation = [
   ['/', 'Inicio'], ['/projects', 'Proyectos'],
   ['/work-experience', 'Experiencia laboral'], ['/skills', 'Habilidades'],
-  ['/blog', 'Blog'], ['/contact', 'Contacto'],
+  ['/contact', 'Contacto'],
 ];
 const home = readFileSync('dist/index.html', 'utf8');
 const pages = readdirSync('dist', { recursive: true })
@@ -41,6 +41,14 @@ test('all pages expose ordered Spanish navigation with one current section', () 
     ]), navigation, page);
     const pathname = '/' + relative('dist', join('dist', page)).replace(/index\.html$/, '').replace(/\/$/, '');
     const expected = pathname === '' || pathname === '/' ? '/' : '/' + pathname.split('/')[1];
+    if (expected === '/blog') {
+      const writing = [...html.matchAll(/<a\b([^>]*)>\s*Escritura\s*<\/a>/g)];
+      assert.equal(writing.length, 1, `${page}: secondary writing access`);
+      assert.match(writing[0][1], /href="\/blog"/);
+      assert.match(writing[0][1], /aria-current="page"/, `${page}: writing marks the active section`);
+      assert.equal(links.filter(([, attributes]) => /aria-current="page"/.test(attributes)).length, 0, `${page}: writing is not a primary item`);
+      continue;
+    }
     const active = links.filter(([, attributes]) => /aria-current="page"/.test(attributes));
     assert.equal(active.length, 1, page);
     assert.equal(active[0][1].match(/href="([^"]+)"/)[1], expected, page);

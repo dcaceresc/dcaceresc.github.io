@@ -136,6 +136,14 @@ a:hover {
   font: .875rem/1.65 var(--font-mono);
 }
 
+.shell-secondary-label {
+  margin-top: 2rem;
+}
+
+.shell-nav-secondary {
+  margin-top: .25rem;
+}
+
 .shell-profiles a,
 .shell-footer a {
   display: inline-flex;
