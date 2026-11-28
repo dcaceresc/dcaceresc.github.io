@@ -10,28 +10,63 @@ const skills = page('skills');
 const articles = [...projects.matchAll(/<article\b[^>]*>[\s\S]*?<\/article>/g)].map(([html]) => html);
 
 test('projects lead with the existing API and separate unfinished work', () => {
-  assert.equal(articles.length, 3, 'three original projects retained as case summaries');
+  assert.equal(articles.length, 7, 'original projects retained alongside the accepted GitHub selection');
   assert.ok(articles[0].includes('FakeGundamWikiAPI'), 'API comes first');
   assert.ok(projects.indexOf('Proyectos en desarrollo') > projects.indexOf('FakeGundamWikiAPI'));
   assert.ok(!/href="\s*"/.test(projects), 'no empty links');
   assert.ok(/href="https:\/\/fakegundamwikiapi.onrender.com\/"/.test(articles[0]));
   assert.ok(articles[0].includes('API REST') && articles[0].includes('didáctic'));
-  assert.ok(articles[0].includes('.NET 8'));
-  for (const [index, name, technology] of [[1, 'BuscaTuHobby', 'Angular'], [2, 'DeckHub', 'Laravel']]) {
-    assert.ok(articles[index].includes(name) && articles[index].includes(technology));
-    assert.ok(articles[index].includes('En desarrollo'), name);
-    assert.ok(!/<a\b/.test(articles[index]), `${name} has no misleading demo link`);
+  assert.ok(articles[0].includes('.NET 10'));
+  for (const [name, technology] of [['BuscaTuHobby', 'Angular'], ['DeckHub', 'Laravel']]) {
+    const article = articles.find((html) => html.includes(`>${name}</h3>`));
+    assert.ok(article?.includes(technology), name);
+    assert.ok(article.includes('En desarrollo'), name);
+    assert.ok(/>Ver código en GitHub<\/a>/.test(article), `${name} links source, not a claimed demo`);
   }
+});
+
+test('FakeGundamWikiAPI documents .NET 10 consistently', () => {
+  assert.ok(articles[0].includes('.NET 10'));
+  assert.ok(!articles[0].includes('.NET 8'));
+  assert.ok(text(skills).includes('FakeGundamWikiAPI — .NET 10'));
+  const hobby = articles.find((html) => html.includes('id="busca-tu-hobby"'));
+  assert.ok(hobby.includes('.NET 10 y Angular'));
+  assert.ok(!hobby.includes('.NET 8'));
 });
 
 test('project summaries explain documented purpose and technology without invented proof', () => {
   for (const article of articles) {
     const content = text(article);
     assert.ok(content.includes('Objetivo') && content.includes('Tecnología'));
-    assert.ok(/<img\b[^>]*alt="[^"]+"/.test(article), 'existing images retained with names');
+    if (/id="(?:fake-gundam-wiki-api|busca-tu-hobby|deckhub)"/.test(article)) {
+      assert.ok(/<img\b[^>]*alt="[^"]+"/.test(article), 'original project images retained with names');
+    }
   }
   assert.ok(!text(projects).includes('BuscaTuGumpla'));
   assert.ok(!text(projects).includes('En Contrucción'));
+});
+
+test('GitHub selection adds technical tools, mobile assessment and a secondary web project', () => {
+  for (const [id, name, repo, technologies] of [
+    ['sqlterm', 'SQLTerm', 'sqlterm', ['Go', 'SQL Server', 'MySQL', 'PostgreSQL']],
+    ['sppb-exam', 'SPPB Exam', 'sppbApp', ['Angular', 'Ionic', 'Capacitor']],
+    ['pulso', 'Pulso', 'pulso', ['Go', 'Spotify', 'Soloist']],
+    ['tcg4fun', 'TCG4Fun', 'tcg4fun', ['Next.js', 'React', 'Supabase', 'PostgreSQL', 'Drizzle']],
+  ]) {
+    const article = articles.find((html) => html.includes(`id="${id}"`));
+    assert.ok(article, `${name} has its own summary`);
+    assert.ok(article.includes(`href="https://github.com/dcaceresc/${repo}"`), `${name} uses the current public source URL`);
+    for (const technology of technologies) assert.ok(text(article).includes(technology), `${name}: ${technology}`);
+    assert.ok(!/Google Play|validación clínica|clínicamente validada/.test(text(article)), 'no unverified publication or clinical claims');
+  }
+  const sppb = text(articles.find((html) => html.includes('id="sppb-exam"')));
+  for (const value of ['equilibrio', 'marcha', 'silla']) assert.ok(sppb.includes(value));
+});
+
+test('BuscaTuHobby reflects the repository purpose and retains its development status', () => {
+  const hobby = text(articles.find((html) => html.includes('id="busca-tu-hobby"')));
+  for (const value of ['comparar precios', 'Gunplas', 'maquetas', '.NET 10', 'Angular', 'En desarrollo']) assert.ok(hobby.includes(value), value);
+  assert.ok(!hobby.includes('carrito'), 'do not retain the outdated shopping-cart description');
 });
 
 test('experience prioritizes documented contributions and retains employers and dates', () => {
@@ -60,9 +95,12 @@ test('skills prioritize .NET and connect only documented projects with their sta
   for (const value of ['Angular', 'Laravel', 'SQL', 'Git', 'JavaScript/TypeScript', 'SQL Server', 'MySQL', 'PostgreSQL', 'GitHub', 'Bitbucket']) {
     assert.ok(content.includes(value), value);
   }
+  for (const repo of ['FakeGundamWikiAPI', 'BuscaTuHobby', 'deckHub']) {
+    assert.ok(skills.includes(`href="https://github.com/dcaceresc/${repo}"`), `${repo} repository linked`);
+  }
   for (const id of ['fake-gundam-wiki-api', 'busca-tu-hobby', 'deckhub']) {
-    assert.ok(skills.includes(`href="/projects#${id}"`), id);
-    assert.ok(projects.includes(`id="${id}"`), `${id} resolves`);
+    assert.ok(!skills.includes(`href="/projects#${id}"`), `${id} no longer links locally`);
+    assert.ok(projects.includes(`id="${id}"`), `${id} remains documented`);
   }
   assert.ok(content.includes('En desarrollo'));
   assert.ok(!/Experto|OpenAI|Semantic Kernel|RAG/.test(content), 'no new proficiency or AI claims');

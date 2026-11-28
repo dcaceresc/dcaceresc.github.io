@@ -46,6 +46,19 @@ test('all pages expose ordered Spanish navigation with one current section', () 
   }
 });
 
+test('technical skill links point directly to their respective GitHub repositories', () => {
+  const html = readFileSync('dist/skills/index.html', 'utf8');
+  const content = html.match(/<h1\b[^>]*>Habilidades técnicas<\/h1>([\s\S]*?)<footer\b/)?.[1];
+  assert.ok(content);
+  const links = [...content.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(links, [
+    'https://github.com/dcaceresc/FakeGundamWikiAPI',
+    'https://github.com/dcaceresc/sqlterm',
+    'https://github.com/dcaceresc/BuscaTuHobby',
+    'https://github.com/dcaceresc/deckHub',
+  ]);
+});
+
 test('shared navigation retains mobile drawer hooks and professional links', () => {
   for (const page of pages) {
     const html = readFileSync(join('dist', page), 'utf8');
