@@ -49,7 +49,7 @@ test('project summaries explain documented purpose and technology without invent
 test('GitHub selection adds technical tools, mobile assessment and a secondary web project', () => {
   for (const [id, name, repo, technologies] of [
     ['sqlterm', 'SQLTerm', 'sqlterm', ['Go', 'SQL Server', 'MySQL', 'PostgreSQL']],
-    ['sppb-exam', 'SPPB Exam', 'sppbApp', ['Angular', 'Ionic', 'Capacitor']],
+    ['sppb-exam', 'SPPB Exam', 'SPPB-Exam', ['Angular', 'Ionic', 'Capacitor']],
     ['pulso', 'Pulso', 'pulso', ['Go', 'Spotify', 'Soloist']],
     ['tcg4fun', 'TCG4Fun', 'tcg4fun', ['Next.js', 'React', 'Supabase', 'PostgreSQL', 'Drizzle']],
   ]) {
