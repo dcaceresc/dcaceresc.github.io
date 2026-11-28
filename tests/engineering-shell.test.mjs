@@ -14,7 +14,7 @@ test('engineering shell supplies Spanish, forced dark theme, skip link and one m
     const html = read(page);
     assert.match(html, /<html\b[^>]*lang="es"[^>]*class="dark"/, page);
     assert.match(html, /<meta name="color-scheme" content="dark"/, page);
-    assert.match(html, /<title>Diego Cáceres · Portafolio de desarrollo Full Stack \.NET<\/title>/, page);
+    assert.match(html, /<title>Diego Cáceres · Portafolio de desarrollo de software<\/title>/, page);
     assert.equal([...html.matchAll(/<main\b/g)].length, 1, page);
     assert.match(html, /<main\b[^>]*id="contenido"[^>]*tabindex="-1"/, page);
     assert.match(html, /<a\b[^>]*href="#contenido"[^>]*>Saltar al contenido<\/a>/, page);
