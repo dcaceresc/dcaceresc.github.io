@@ -6,11 +6,13 @@ import test from 'node:test';
 const navigation = [
   ['/', 'Inicio'], ['/projects', 'Proyectos'],
   ['/work-experience', 'Experiencia laboral'], ['/skills', 'Habilidades'],
-  ['/blog', 'Blog'], ['/contact', 'Contacto'],
+  ['/contact', 'Contacto'],
 ];
 const home = readFileSync('dist/index.html', 'utf8');
+// Las páginas de `blog/` son redirecciones estáticas al sitio editorial y se
+// verifican en su propia prueba, no como secciones del portafolio.
 const pages = readdirSync('dist', { recursive: true })
-  .filter((file) => file.endsWith('index.html'));
+  .filter((file) => file.endsWith('index.html') && !file.startsWith('blog/'));
 
 test('home presents .NET experience for hiring without consultancy copy', () => {
   assert.match(home, /problemas concretos/, 'profile leads with the problem, not the stack');
@@ -29,7 +31,7 @@ test('home offers working project and contact calls to action', () => {
 });
 
 test('all pages expose ordered Spanish navigation with one current section', () => {
-  assert.equal(pages.length, 12);
+  assert.equal(pages.length, 5);
   for (const page of pages) {
     const html = readFileSync(join('dist', page), 'utf8');
     const sidebar = html.match(/<nav\b[^>]*aria-label="Navegación principal"[\s\S]*?<\/nav>/)?.[0];

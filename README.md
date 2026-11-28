@@ -1,7 +1,7 @@
 # ✨ Mi Sitio Personal
 
 ¡Bienvenido/a a mi sitio personal!  
-Aquí encontrarás una presentación sobre mí, mi trayectoria académica y profesional, mis habilidades principales y un blog donde comparto ideas, proyectos y aprendizajes.
+Aquí encontrarás una presentación sobre mí, mi trayectoria académica y profesional, mis habilidades principales y mi trabajo. La escritura vive ahora en [En el camino](https://dcaceresc.github.io/en-el-camino/), una publicación editorial personal independiente de este portafolio.
 
 ## Desarrollo local
 
