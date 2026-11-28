@@ -1,9 +1,25 @@
 # Portfolio UI proposals
-Research public developer portfolios and deliver three distinct, self-contained UI directions on the requested design branch.
-Production pages and the pre-existing skills/test changes remain untouched. Delivery strategy: ask-on-risk; one reviewable artboard per work unit, no push or merge.
+Research public developer portfolios, deliver three directions, and implement the chosen engineering direction in the real Astro stack.
+Preserve the existing routes/content and prior skills changes. Delivery strategy: ask-on-risk; reviewable implementation slices, no push or merge.
 
 ## Specs
 S1. "quiero que crees una rama y hagas unas propuestas de ui quiero que busques portafolios y me des varias propuestas para una nueva ui"
+
+S2. User implementation request, verbatim:
+
+Implement the design artboard design/portfolio-ui/02-engineering.html
+
+Artboard: design/portfolio-ui/02-engineering.html
+Title: 02 · Ingeniería con evidencia
+Tradeoff: Conecta casos técnicos y trayectoria en una lectura más densa; exige más atención a lectores no técnicos.
+
+Implement it in the project's real stack. Use the artboard as the visual spec: map its parts to the project's existing components and styles, and do not copy the artboard HTML verbatim.
+
+Report progress with the gentle_design tool: action "handoff", target "portfolio-ui/02-engineering.html", status "in_progress" when you start; status "implemented" when it is done, with previewUrl set to the running app's loopback URL (localhost, 127.0.0.1 or [::1]) when one is running, so the canvas can compare it with the artboard.
+This design belongs to an ODD feature: track this implementation in odd/tasks/portfolio-ui-proposals.md (add or reopen its task there and log this handoff).
+This handoff itself commits nothing.
+
+S3. "quiero que dejes al final en el pie de pagina de la ui los creditos del autor donde esta basado"
 
 ## Tasks
 - T1 [S1] done — parent/explorer: created branch, mapped truthful content, searched GitHub and consulted four public portfolio sites (all HTTP200), recorded shared brief/references. Commit: 4b4721cc98cc301d0a3b957f60c6b9fc086feef6.
@@ -12,7 +28,32 @@ S1. "quiero que crees una rama y hagas unas propuestas de ui quiero que busques 
 - T4 [S1] dropped — merged into T2 for one visible parallel-work task; product/catalog artboard remains required.
 - T5 [S1] done — parent: manifest integrated, nine browser views/interactions and live canvas HTTP200 verified; production build +22/22 tests passed, original skills changes preserved. No implementation, push or merge. Manifest commit: b21c7c3; validation evidence in Log.
 
+- T6 [S2,S3] in_progress — writer/parent: implement shared engineering tokens, Astro shell/header/footer and six-route responsive navigation; global footer inspiration credit. Test first, preserve route matching and real links. Risk: item 3 (shared layout/navigation/styles affect every route). Commit: pending; independent verifier and native assessment before next slice.
+- T7 [S2] pending — writer: implement engineering home and project evidence with real Astro components/data, retaining seven projects, authentic assets, source/demo links and development states. Commits: pending.
+- T8 [S2] pending — writer: align skills, experience and contact pages with the chosen theme while preserving all twelve skills, dates, certificate and public email. Commit: pending.
+- T9 [S2] pending — writer: align blog index and Markdown presentation without changing content, URLs or collection logic. Commit: pending.
+- T10 [S2,S3] pending — parent: integrated functional/browser verification, live preview and final handoff implemented; preserve original artboards and log chosen02/other alternatives. Commit: pending.
+
 ## Log
+L12. User implementation request, verbatim:
+
+Implement the design artboard design/portfolio-ui/02-engineering.html
+
+Artboard: design/portfolio-ui/02-engineering.html
+Title: 02 · Ingeniería con evidencia
+Tradeoff: Conecta casos técnicos y trayectoria en una lectura más densa; exige más atención a lectores no técnicos.
+
+Implement it in the project's real stack. Use the artboard as the visual spec: map its parts to the project's existing components and styles, and do not copy the artboard HTML verbatim.
+
+Report progress with the gentle_design tool: action "handoff", target "portfolio-ui/02-engineering.html", status "in_progress" when you start; status "implemented" when it is done, with previewUrl set to the running app's loopback URL (localhost, 127.0.0.1 or [::1]) when one is running, so the canvas can compare it with the artboard.
+This design belongs to an ODD feature: track this implementation in odd/tasks/portfolio-ui-proposals.md (add or reopen its task there and log this handoff).
+This handoff itself commits nothing.
+
+L13. User correction, verbatim: "quiero que dejes al final en el pie de pagina de la ui los creditos del autor donde esta basado". Add visible site-wide final-footer text "Diseño inspirado en el portafolio de Brittany Chiang" linking https://brittanychiang.com/; explicitly inspiration rather than claiming she authored this adaptation.
+L14. Chosen artboard02 was handed off with in_progress status. Existing three artboards remain alternatives/read-only; 01/03 must not be rewritten. Production implementation now supersedes the earlier proposal-only boundary, but not its historical evidence. Current base a8aa451dda5dfe03165b085c183bfeda29a83279, branch design/portfolio-ui-proposals. Three prior uncommitted skills/test files preserved byte-for-byte in .git/engineering-ui-baseline/. No memory tools active; task file is continuity source.
+L17. T6 browser verification passed12 views across home, skills and a Markdown article at1440/390/320 CSSpx and simulated200% reflow. Correct-port preview4322 served the real built CSS/assets; dark palette stayed deterministic under light OS preference, all six nav links remained visible, one current state/skip link worked, no overflow or external asset requests, rendered text contrast passed, footer credit was present/readable. Desktop/mobile screenshots visually inspected; final footer credit is the final line. Evidence: /tmp/gpuyfUST/engineering-app-proof-FFFYSD/report.json. Private index-patch preflight confirmed navigation test changes can be committed without unrelated prior skills-link additions.
+L16. T6 writer observed RED (20 passed/6 failed), then final build +26/26 GREEN; one intermediate CSS assertion was corrected to accept equivalent optimizer output. Independent T6 verifier passed26/26 plus147 assertions on12 pages, confirmed unchanged skills/professional-evidence backups, footer credit, route/current-state contracts and shell palette. Its entity-decoding expectation and optional node_modules/.bin/node probe were tooling errors, not app defects. Parent reran26/26. Astro preview launcher selected http://127.0.0.1:4322/ rather than requested4321; the bounded4321 readiness check failed and was not repeated, then a single correct-port HTTP check passed with the new footer. Preview path is now4322. Browser contrast probe initially misparsed Tailwind OKLCH as RGB; corrected the private checker to use Chromium canvas color conversion, not weaken contrast thresholds or change UI. T6 exceeds the ~400-line heuristic because readable shared CSS, drawer removal, layout and all-route tests form one inseparable contract; it remains isolated from later page design units. No native verdict yet; review will use the committed shell range, excluding unrelated prior skills changes.
+L15. Implementation mapping: retain all six real routes (Inicio/Proyectos/Experiencia laboral/Habilidades/Blog/Contacto) and current-route matching, not the mockup's anchor-only navigation. Replace old Flowbite drawer with the selected artboard's always-visible, reorganized mobile navigation; update its presentation-specific tests deliberately, retain keyboard/current-location contracts. No package/dependency/content changes; keep current portraits/project assets, twelve skills, seven projects, blog URLs/content, public email and certificate. Real production links replace mockup-only anchor constraints. Keep the dark engineering palette regardless of OS theme and style Markdown explicitly. Global shell is high-risk item3; after it is verified, home/projects, informational routes and blog are disjoint page units. Forecast multiple ~250–400-line reviewable slices, not one giant multi-area delivery; no publish or merge authorized.
 L1. User request, verbatim: "quiero que crees una rama y hagas unas propuestas de ui quiero que busques portafolios y me des varias propuestas para una nueva ui"
 L2. Created branch design/portfolio-ui-proposals from feat/personal-authorship-portfolio with existing uncommitted src/pages/skills.astro, tests/portfolio.test.mjs and tests/professional-evidence.test.mjs preserved. No production UI implementation requested or authorized. No memory tools active; Engram mirror unavailable.
 L3. gentle_design list: no existing designs, no design/system.md, no detected design sources. Local explorer found Tailwind/Flowbite imports but no custom token definitions. No system sync is needed; palette/type choices in these proposals are proposed directions, not claimed existing brand tokens.
