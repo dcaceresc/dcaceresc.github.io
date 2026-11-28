@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diego Cáceres · Catálogo de proyectos</title>
+  <style>
+    :root { color-scheme: light; --ink: #162b48; --muted: #485d76; --blue: #164bcc; --pale: #edf3ff; --line: #c5d2e6; --white: #fff; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #f7faff; color: var(--ink); font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.6; }
+    a { color: var(--blue); text-underline-offset: .22em; }
+    a:hover { text-decoration-thickness: 2px; }
+    a, button, summary { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid #162b48; outline-offset: 5px; }
+    [id] { scroll-margin-top: 1.5rem; }
+    .wrap { width: min(1240px, calc(100% - 64px)); margin-inline: auto; }
+    .skip { position: absolute; top: -120px; left: 20px; background: var(--white); padding: 12px 20px; z-index: 2; }
+    .skip:focus { top: 12px; }
+    header { background: var(--white); border-bottom: 1px solid var(--line); }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 16px; }
+    .identity { font-size: 1.12rem; font-weight: 750; letter-spacing: -.03em; }
+    .identity span { color: var(--blue); }
+    nav { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+    nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; font-size: .94rem; }
+    .intro { display: grid; grid-template-columns: 1.5fr 1fr; align-items: center; gap: 56px; padding-block: 44px 36px; }
+    .eyebrow { margin: 0 0 10px; text-transform: uppercase; font-size: .75rem; letter-spacing: .12em; font-weight: 750; color: var(--blue); }
+    h1 { font-size: clamp(2rem, 3.5vw, 3.3rem); line-height: 1.12; letter-spacing: -.05em; margin: 0; max-width: 21ch; }
+    .intro p:not(.eyebrow) { margin: 0 0 18px; color: var(--muted); max-width: 49ch; }
+    .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 18px; background: var(--blue); color: var(--white); border-radius: 8px; text-decoration: none; font-weight: 650; }
+    .text-link { display: inline-flex; align-items: center; min-height: 44px; margin-left: 14px; }
+    .catalog { padding-bottom: 56px; }
+    .section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 18px; }
+    h2 { font-size: 1.6rem; line-height: 1.25; letter-spacing: -.035em; margin: 0; }
+    .section-heading p { margin: 0; font-size: .9rem; color: var(--muted); }
+    .filterbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin-bottom: 22px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    button { font: inherit; cursor: pointer; min-height: 44px; padding: 8px 17px; border-radius: 8px; border: 1px solid var(--muted); background: var(--white); color: var(--ink); }
+    button:hover { background: var(--pale); }
+    button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: var(--white); font-weight: 700; }
+    button[aria-pressed="true"]::before { content: "✓ "; }
+    #resultados { margin: 0; color: var(--muted); font-size: .88rem; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+    .project { min-width: 0; border: 1px solid var(--line); background: var(--white); border-radius: 14px; }
+    .project-body { padding: 24px; }
+    .project h3 { margin: 8px 0; font-size: 1.35rem; letter-spacing: -.025em; line-height: 1.25; }
+    .project p { margin: 10px 0; }
+    .project .description { color: var(--muted); }
+    .type { font-size: .76rem; font-weight: 750; letter-spacing: .05em; text-transform: uppercase; color: var(--blue); }
+    .stack { font-size: .84rem; font-weight: 650; }
+    .featured { grid-column: span 2; display: grid; grid-template-columns: 1.1fr .9fr; background: var(--pale); }
+    .featured h3 { font-size: 1.9rem; }
+    .featured .project-body { padding: 28px; }
+    figure { margin: 20px 20px 20px 0; align-self: center; min-width: 0; }
+    svg { width: 100%; height: auto; display: block; }
+    figcaption { color: var(--muted); font-size: .75rem; line-height: 1.5; margin-top: 8px; }
+    .diagram-node { fill: var(--white); stroke: var(--blue); stroke-width: 1.5; }
+    .diagram-text { fill: var(--ink); font: 14px system-ui, sans-serif; }
+    .diagram-line { stroke: var(--blue); stroke-width: 2; fill: none; }
+    details { border-top: 1px solid var(--line); margin-top: 20px; }
+    summary { min-height: 44px; padding-block: 12px; color: var(--blue); font-weight: 650; cursor: pointer; }
+    details p { font-size: .92rem; }
+    .development { display: inline-block; color: var(--ink); background: var(--pale); padding: 3px 9px; border-radius: 5px; font-size: .75rem; font-weight: 650; }
+    .secondary { border-style: dashed; }
+    .secondary h3 { font-size: 1.15rem; }
+    .support { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; padding-block: 36px 44px; border-top: 1px solid var(--line); }
+    .support h2 { margin-bottom: 22px; }
+    .support h3 { font-size: 1rem; margin: 16px 0 4px; }
+    .support p { color: var(--muted); margin: 4px 0; }
+    .support a { display: inline-block; padding-block: 10px; }
+    .date { font-size: .83rem; color: var(--muted); }
+    .writing { padding: 24px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 2fr; gap: 24px; }
+    .writing p { color: var(--muted); margin: 0; max-width: 70ch; }
+    .contact { background: var(--blue); color: var(--white); padding: 38px 0; }
+    .contact .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
+    .contact p { margin: 8px 0 0; }
+    .email { font-size: clamp(1rem, 2vw, 1.45rem); overflow-wrap: anywhere; user-select: text; }
+    footer { padding-block: 20px; font-size: .78rem; color: var(--muted); }
+    @media (max-width: 1000px) {
+      .intro { gap: 28px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .support { gap: 28px; }
+    }
+    @media (max-width: 650px) {
+      .wrap { width: calc(100% - 32px); }
+      .topbar { flex-direction: column; align-items: flex-start; gap: 4px; }
+      nav { gap: 4px 22px; }
+      .intro { grid-template-columns: 1fr; gap: 20px; padding-block: 28px; }
+      .grid, .support, .writing { grid-template-columns: 1fr; }
+      .featured { grid-column: auto; grid-template-columns: 1fr; }
+      figure { margin: 0 24px 24px; max-width: 340px; }
+      .project-body, .featured .project-body { padding: 22px; }
+      .support { gap: 32px; }
+      .writing { gap: 14px; }
+      .text-link { margin-left: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header>
+    <div class="wrap topbar">
+      <div class="identity">Diego Cáceres<span> / .NET</span></div>
+      <nav aria-label="Navegación principal">
+        <a href="#proyectos">Proyectos</a><a href="#trayectoria">Trayectoria</a><a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido" class="wrap">
+    <section class="intro" aria-labelledby="presentacion">
+      <div>
+        <p class="eyebrow">Ingeniero Civil Informático</p>
+        <h1 id="presentacion">Desarrollador Full Stack .NET</h1>
+      </div>
+      <div>
+        <p>Desarrollo y mantenimiento con .NET y Angular. Experiencia en sistemas académicos, clínicos e integración de datos.</p>
+        <a class="cta" href="#proyectos">Explorar proyectos ↓</a><a class="text-link" href="#contacto">Contactar</a>
+      </div>
+    </section>
+    <section class="catalog" id="proyectos" aria-labelledby="catalogo-titulo">
+      <div class="section-heading">
+        <h2 id="catalogo-titulo">El trabajo, en proyectos</h2>
+        <p>Casos personales e iniciativas en desarrollo</p>
+      </div>
+      <div class="filterbar">
+        <div class="filters" role="group" aria-label="Filtrar proyectos por área">
+          <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
+          <button type="button" data-filter="backend" aria-pressed="false">Backend</button>
+          <button type="button" data-filter="terminal" aria-pressed="false">Terminal</button>
+          <button type="button" data-filter="movil" aria-pressed="false">Móvil</button>
+          <button type="button" data-filter="web" aria-pressed="false">Web</button>
+        </div>
+        <p id="resultados" role="status" aria-live="polite" aria-atomic="true">7 proyectos · Todos</p>
+      </div>
+      <div class="grid">
+        <article class="project featured" id="fakegundam" data-category="backend">
+          <div class="project-body">
+            <span class="type">Caso destacado · Backend</span>
+            <h3>FakeGundamWikiAPI</h3>
+            <p class="description">Una API REST didáctica para explorar el desarrollo backend con .NET.</p>
+            <p class="stack">.NET 10 · REST</p>
+            <details><summary>Leer el caso</summary><p>Proyecto personal educativo. El foco está en una API sobre el universo Gundam, no en un servicio de producción anunciado.</p></details>
+          </div>
+          <figure>
+            <svg viewBox="0 0 280 204" role="img" aria-labelledby="diagrama-titulo">
+              <title id="diagrama-titulo">Esquema conceptual: una consulta y una respuesta mediante una API REST</title>
+              <path class="diagram-line" d="M140 57 V85 M140 129 V155 M135 78 L140 85 L145 78 M135 148 L140 155 L145 148"/>
+              <rect class="diagram-node" x="36" y="12" width="208" height="44" rx="8"/>
+              <rect class="diagram-node" x="18" y="85" width="244" height="44" rx="8"/>
+              <rect class="diagram-node" x="36" y="156" width="208" height="44" rx="8"/>
+              <text class="diagram-text" x="140" y="40" text-anchor="middle">Consulta</text>
+              <text class="diagram-text" x="140" y="113" text-anchor="middle">API REST · .NET 10</text>
+              <text class="diagram-text" x="140" y="184" text-anchor="middle">Respuesta</text>
+            </svg>
+            <figcaption>Diagrama conceptual propio; no es una captura ni una arquitectura verificada.</figcaption>
+          </figure>
+        </article>
+        <article class="project" id="sqlterm" data-category="terminal">
+          <div class="project-body">
+            <span class="type">Terminal · Datos</span><h3>SQLTerm</h3>
+            <p class="description">Cliente SQL en terminal para trabajar con distintos motores de bases de datos.</p>
+            <p class="stack">Go · SQL Server · MySQL · PostgreSQL</p>
+            <details><summary>Leer el caso</summary><p>Proyecto personal que reúne el acceso a estos tres motores en una herramienta de terminal.</p></details>
+          </div>
+        </article>
+        <article class="project" id="sppb" data-category="movil">
+          <div class="project-body">
+            <span class="type">Móvil · Evaluación física</span><h3>SPPB Exam</h3>
+            <p class="description">Herramienta de apoyo a la evaluación física SPPB.</p>
+            <p class="stack">Angular · Ionic · Capacitor</p>
+            <details><summary>Leer el caso</summary><p>Proyecto personal de apoyo a la evaluación; no se afirma validación clínica ni publicación en tiendas.</p></details>
+          </div>
+        </article>
+        <article class="project" id="pulso" data-category="terminal">
+          <div class="project-body">
+            <span class="type">Terminal · Música</span><h3>Pulso</h3>
+            <p class="description">Una herramienta de terminal conectada con Spotify. Requiere Spotify Premium.</p>
+            <p class="stack">Go · Soloist · Spotify Web API</p>
+            <details><summary>Leer el caso</summary><p>Proyecto personal que explora la integración con Spotify desde la terminal. La cuenta Premium es un requisito, no una función incluida.</p></details>
+          </div>
+        </article>
+        <article class="project" id="buscatuhobby" data-category="backend web">
+          <div class="project-body">
+            <span class="development">En desarrollo</span><h3>BuscaTuHobby</h3>
+            <p class="description">Comparación de precios de Gunplas y maquetas.</p>
+            <p class="stack">.NET 10 · Angular</p>
+            <details><summary>Ver enfoque</summary><p>Iniciativa en desarrollo que conecta backend y web alrededor de la búsqueda de productos para este hobby.</p></details>
+          </div>
+        </article>
+        <article class="project" id="deckhub" data-category="backend web">
+          <div class="project-body">
+            <span class="development">En desarrollo</span><h3>DeckHub</h3>
+            <p class="description">Proyecto web centrado en mazos de juegos de cartas coleccionables.</p>
+            <p class="stack">Laravel</p>
+            <details><summary>Ver enfoque</summary><p>Iniciativa en desarrollo dedicada a mazos TCG; no se presenta como un producto desplegado.</p></details>
+          </div>
+        </article>
+        <article class="project secondary" id="tcg4fun" data-category="web backend">
+          <div class="project-body">
+            <span class="development">En desarrollo · Secundario</span><h3>TCG4Fun</h3>
+            <p class="description">Otra línea de trabajo personal en torno a los TCG.</p>
+            <p class="stack">Next.js · React · Supabase · PostgreSQL · Drizzle</p>
+            <details><summary>Ver enfoque</summary><p>Proyecto secundario en desarrollo. Su stack conecta una interfaz web con persistencia de datos.</p></details>
+          </div>
+        </article>
+      </div>
+      <noscript><p>Sin JavaScript se muestran los siete proyectos; los filtros necesitan JavaScript. Las fichas siguen disponibles.</p></noscript>
+    </section>
+    <div class="support">
+      <section id="trayectoria" aria-labelledby="experiencia-titulo">
+        <h2 id="experiencia-titulo">Experiencia que da contexto</h2>
+        <h3>Universidad de Chile / FEN</h3><span class="date">Octubre 2021–Actualidad, según el sitio</span>
+        <h3>Hospital Clínico Universidad de Chile</h3><span class="date">Agosto 2015–Septiembre 2021</span>
+        <p>Trayectoria vinculada a sistemas académicos, clínicos e integración de datos.</p>
+      </section>
+      <section aria-labelledby="habilidades-titulo">
+        <h2 id="habilidades-titulo">Tecnología con evidencia</h2>
+        <p><strong>Backend y datos.</strong> .NET en <a href="#fakegundam">FakeGundamWikiAPI</a>; motores SQL en <a href="#sqlterm">SQLTerm</a>.</p>
+        <p><strong>Web y móvil.</strong> Angular en <a href="#buscatuhobby">BuscaTuHobby</a>; Ionic y Capacitor en <a href="#sppb">SPPB Exam</a>.</p>
+        <p><strong>Terminal e integración.</strong> Go y Spotify Web API en <a href="#pulso">Pulso</a>.</p>
+      </section>
+    </div>
+    <aside class="writing" aria-labelledby="escritura-titulo">
+      <h2 id="escritura-titulo">Espacio para escribir</h2>
+      <p>En esta propuesta, las notas técnicas tendrían un espacio breve junto al trabajo. No se incluyen artículos ni fechas de publicación sin contenido verificado.</p>
+    </aside>
+  </main>
+  <section class="contact" id="contacto" aria-labelledby="contacto-titulo">
+    <div class="wrap">
+      <div><h2 id="contacto-titulo">Conversemos sobre el trabajo</h2><p>Contacto directo · correo público</p></div>
+      <p class="email">diego.caceres.c@gmail.com</p>
+    </div>
+  </section>
+  <footer class="wrap">Propuesta 03 · Catálogo de producto · Exploración de UI, no sitio de producción.</footer>
+  <script>
+    const buttons = [...document.querySelectorAll('[data-filter]')];
+    const projects = [...document.querySelectorAll('[data-category]')];
+    const status = document.getElementById('resultados');
+    function applyFilter(filter) {
+      let count = 0;
+      for (const project of projects) {
+        project.hidden = filter !== 'todos' && !project.dataset.category.split(/\s+/).includes(filter);
+        if (!project.hidden) count++;
+      }
+      for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
+      const label = buttons.find(button => button.dataset.filter === filter).textContent;
+      status.textContent = `${count} ${count === 1 ? 'proyecto' : 'proyectos'} · ${label}`;
+    }
+    for (const button of buttons) button.addEventListener('click', () => applyFilter(button.dataset.filter));
+    // Los enlaces de evidencia también revelan un caso que el filtro haya ocultado.
+    for (const link of document.querySelectorAll('a[href^="#"]')) {
+      link.addEventListener('click', () => {
+        const target = document.getElementById(link.getAttribute('href').slice(1));
+        if (target && target.matches('[data-category]') && target.hidden) applyFilter('todos');
+      });
+    }
+  </script>
+</body>
+</html>

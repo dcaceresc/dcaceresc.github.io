@@ -1,0 +1,28 @@
+{
+  "title": "Nuevo portafolio · Diego Cáceres",
+  "brief": "Tres direcciones para presentar un perfil Full Stack .NET con evidencia de proyectos, trayectoria y contacto, sin implementar todavía la interfaz de producción.",
+  "feature": "odd/tasks/portfolio-ui-proposals.md",
+  "artboards": [
+    {
+      "file": "01-editorial.html",
+      "title": "01 · Editorial claro",
+      "tradeoff": "Perfil y lectura primero: cálido, sobrio y fácil de recorrer; menos protagonismo para imágenes de producto.",
+      "width": 1440,
+      "height": 1100
+    },
+    {
+      "file": "02-engineering.html",
+      "title": "02 · Ingeniería con evidencia",
+      "tradeoff": "Conecta casos técnicos y trayectoria en una lectura más densa; exige más atención a lectores no técnicos.",
+      "width": 1440,
+      "height": 1100
+    },
+    {
+      "file": "03-product-catalog.html",
+      "title": "03 · Catálogo de producto",
+      "tradeoff": "Proyectos explorables y filtros reales primero; biografía y escritura tienen menos peso inicial.",
+      "width": 1440,
+      "height": 1100
+    }
+  ]
+}
