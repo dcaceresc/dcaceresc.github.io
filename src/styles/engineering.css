@@ -145,6 +145,26 @@ a:hover {
   text-decoration: underline;
 }
 
+.shell-profiles {
+  gap: .25rem;
+}
+
+.shell-profile-link {
+  justify-content: center;
+  min-width: 44px;
+  text-decoration: none;
+}
+
+.shell-profile-link svg {
+  display: block;
+}
+
+.shell-profile-link:hover,
+.shell-profile-link:focus-visible {
+  color: var(--color-highlight);
+  background: var(--color-surface);
+}
+
 .shell-content {
   display: flex;
   flex-direction: column;
