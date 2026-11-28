@@ -1,0 +1,49 @@
+---
+/**
+ * Visor de imágenes de proyectos.
+ * Se incluye una vez por página; amplía cualquier enlace marcado con data-lightbox.
+ */
+---
+
+<dialog id="project-lightbox" class="eng-lightbox" aria-labelledby="project-lightbox-caption">
+  <figure>
+    <img id="project-lightbox-image" alt="" width="1200" height="675" />
+    <figcaption id="project-lightbox-caption"></figcaption>
+  </figure>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('project-lightbox');
+
+  if (dialog instanceof HTMLDialogElement) {
+    const image = document.getElementById('project-lightbox-image');
+    const caption = document.getElementById('project-lightbox-caption');
+    const triggers = document.querySelectorAll('a[data-lightbox]');
+
+    const close = () => {
+      if (dialog.open) dialog.close();
+    };
+
+    for (const trigger of triggers) {
+      trigger.addEventListener('click', (event) => {
+        const href = trigger.getAttribute('href');
+        if (!href || !image || !caption) return;
+        event.preventDefault();
+        image.src = href;
+        image.alt = trigger.querySelector('img')?.getAttribute('alt') ?? '';
+        caption.textContent = trigger.getAttribute('data-caption') ?? '';
+        document.documentElement.classList.add('eng-lightbox-open');
+        dialog.showModal();
+      });
+    }
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) close();
+    });
+
+    dialog.addEventListener('close', () => {
+      image?.removeAttribute('src');
+      document.documentElement.classList.remove('eng-lightbox-open');
+    });
+  }
+</script>
