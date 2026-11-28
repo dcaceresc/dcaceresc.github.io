@@ -30,7 +30,7 @@ test('all pages expose ordered Spanish navigation with one current section', () 
   assert.equal(pages.length, 12);
   for (const page of pages) {
     const html = readFileSync(join('dist', page), 'utf8');
-    const sidebar = html.match(/<aside\b[^>]*id="default-sidebar"[\s\S]*?<\/aside>/)?.[0];
+    const sidebar = html.match(/<nav\b[^>]*aria-label="Navegación principal"[\s\S]*?<\/nav>/)?.[0];
     assert.ok(sidebar, page);
     const links = [...sidebar.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)]
       .filter(([, attributes]) => /href="\//.test(attributes));
@@ -42,7 +42,7 @@ test('all pages expose ordered Spanish navigation with one current section', () 
     const active = links.filter(([, attributes]) => /aria-current="page"/.test(attributes));
     assert.equal(active.length, 1, page);
     assert.equal(active[0][1].match(/href="([^"]+)"/)[1], expected, page);
-    assert.match(active[0][1], /bg-gray-200/, page);
+    assert.match(active[0][1], /shell-nav-link/, page);
   }
 });
 
@@ -59,13 +59,11 @@ test('technical skill links point directly to their respective GitHub repositori
   ]);
 });
 
-test('shared navigation retains mobile drawer hooks and professional links', () => {
+test('shared navigation stays visible without a mobile drawer and retains professional links', () => {
   for (const page of pages) {
     const html = readFileSync(join('dist', page), 'utf8');
-    assert.match(html, /data-drawer-target="default-sidebar"/);
-    assert.match(html, /data-drawer-toggle="default-sidebar"/);
-    assert.match(html, /aria-controls="default-sidebar"/);
-    assert.match(html, /Abrir menú/);
+    assert.doesNotMatch(html, /data-drawer-|default-sidebar|Abrir menú|-translate-x-full/);
+    assert.match(html, /class="shell-rail"/);
     assert.match(html, /aria-label="Navegación principal"/);
     assert.match(html, /href="https:\/\/github.com\/dcaceresc"/);
     assert.match(html, /href="https:\/\/www.linkedin.com\/in\/dcaceresc\/"/);

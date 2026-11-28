@@ -1,0 +1,75 @@
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import test from 'node:test';
+
+const pages = readdirSync('dist', { recursive: true })
+  .filter((file) => file.endsWith('.html'));
+const routes = ['/', '/projects', '/work-experience', '/skills', '/blog', '/contact'];
+const read = (page) => readFileSync(join('dist', page), 'utf8');
+
+test('engineering shell supplies Spanish, forced dark theme, skip link and one main on every page', () => {
+  assert.equal(pages.length, 12);
+  for (const page of pages) {
+    const html = read(page);
+    assert.match(html, /<html\b[^>]*lang="es"[^>]*class="dark"/, page);
+    assert.match(html, /<meta name="color-scheme" content="dark"/, page);
+    assert.match(html, /<title>Diego Cáceres · Portafolio de desarrollo Full Stack \.NET<\/title>/, page);
+    assert.equal([...html.matchAll(/<main\b/g)].length, 1, page);
+    assert.match(html, /<main\b[^>]*id="contenido"[^>]*tabindex="-1"/, page);
+    assert.match(html, /<a\b[^>]*href="#contenido"[^>]*>Saltar al contenido<\/a>/, page);
+  }
+});
+
+test('one authoritative nav preserves six routes, nested blog state and authentic profiles', () => {
+  for (const page of pages) {
+    const html = read(page);
+    const navs = [...html.matchAll(/<nav\b[^>]*aria-label="Navegación principal"[^>]*>([\s\S]*?)<\/nav>/g)];
+    assert.equal(navs.length, 1, page);
+    const links = [...navs[0][1].matchAll(/<a\b([^>]*)>/g)].map(([, attrs]) => attrs);
+    assert.deepEqual(links.map((attrs) => attrs.match(/href="([^"]+)"/)[1]), routes, page);
+    const active = links.filter((attrs) => attrs.includes('aria-current="page"'));
+    assert.equal(active.length, 1, page);
+    const expected = page === 'index.html' ? '/' : '/' + page.split('/')[0];
+    assert.match(active[0], new RegExp(`href="${expected}"`), page);
+    assert.match(html, /Ingeniero Civil Informático/, page);
+    for (const [url, label] of [
+      ['https://github.com/dcaceresc', 'GitHub de Diego Cáceres'],
+      ['https://www.linkedin.com/in/dcaceresc/', 'LinkedIn de Diego Cáceres'],
+    ]) {
+      const anchor = [...html.matchAll(/<a\b([^>]*)>/g)]
+        .find(([, attrs]) => attrs.includes(`href="${url}"`))?.[1];
+      assert.ok(anchor, page);
+      assert.ok(anchor.includes(`aria-label="${label}"`), page);
+      assert.match(anchor, /rel="noopener noreferrer"/, page);
+    }
+  }
+});
+
+test('S3 ends every generated route with visible inspiration credit distinct from copyright', () => {
+  for (const page of pages) {
+    const html = read(page);
+    const footers = [...html.matchAll(/<footer\b[^>]*>([\s\S]*?)<\/footer>/g)];
+    assert.equal(footers.length, 1, page);
+    const footer = footers[0][1];
+    assert.match(footer, /Diego Cáceres\. Todos los derechos reservados\./, page);
+    assert.match(footer, /<a\b[^>]*href="https:\/\/brittanychiang.com\/"[^>]*>Diseño inspirado en el portafolio de Brittany Chiang<\/a>\s*<\/p>\s*$/, page);
+    assert.doesNotMatch(footers[0][0], /hidden|aria-hidden|display:\s*none/, page);
+    assert.ok(html.indexOf('</main>') < html.indexOf('<footer'), page);
+    assert.doesNotMatch(html.slice(html.indexOf('</footer>')), /<(?:main|section|article|p)\b/, page);
+  }
+});
+
+test('shipped CSS maps engineering tokens and reorganizes the rail without a drawer', () => {
+  const css = readdirSync('dist/_astro').filter((file) => file.endsWith('.css'))
+    .map((file) => readFileSync(join('dist/_astro', file), 'utf8')).join('\n');
+  for (const color of ['#101e30', '#172a40', '#edf4fa', '#b4c5d8', '#80deea', '#a0e8cf', '#40566e']) {
+    assert.ok(css.includes(color), color);
+  }
+  assert.match(css, /grid-template-columns:19rem minmax\(0,1fr\)/);
+  assert.match(css, /max-width:90rem/);
+  // The production optimizer expresses max-width as the equivalent range syntax.
+  assert.match(css, /@media[^{}]*\((?:max-width:60rem|width<=60rem)\)[\s\S]*?\.shell-layout\{display:block/);
+  assert.match(css, /\.shell-nav-link\[aria-current=page\]/);
+  assert.match(css, /:focus-visible/);
+});
