@@ -10,7 +10,7 @@ const skills = page('skills');
 const articles = [...projects.matchAll(/<article\b[^>]*>[\s\S]*?<\/article>/g)].map(([html]) => html);
 
 test('projects lead with the existing API and separate unfinished work', () => {
-  assert.equal(articles.length, 7, 'original projects retained alongside the accepted GitHub selection');
+  assert.equal(articles.length, 8, 'original projects retained alongside the accepted GitHub selection');
   assert.ok(articles[0].includes('FakeGundamWikiAPI'), 'API comes first');
   assert.ok(projects.indexOf('Proyectos en desarrollo') > projects.indexOf('FakeGundamWikiAPI'));
   assert.ok(!/href="\s*"/.test(projects), 'no empty links');
@@ -48,13 +48,15 @@ test('project summaries explain documented purpose and technology without invent
 
 test('GitHub selection adds technical tools, mobile assessment and a secondary web project', () => {
   for (const [id, name, repo, technologies] of [
-    ['sqlterm', 'SQLTerm', 'sqlterm', ['Go', 'SQL Server', 'MySQL', 'PostgreSQL']],
+    ['esquema', 'Esquema', 'esquema', ['Go', 'SQL Server', 'MySQL', 'PostgreSQL']],
     ['sppb-exam', 'SPPB Exam', 'SPPB-Exam', ['Angular', 'Ionic', 'Capacitor']],
     ['pulso', 'Pulso', 'pulso', ['Go', 'Spotify', 'Soloist']],
+    ['buzon', 'Buzón', 'buzon', ['Go', 'Bubble Tea', 'Google Chat']],
     ['tcg4fun', 'TCG4Fun', 'tcg4fun', ['Next.js', 'React', 'Supabase', 'PostgreSQL', 'Drizzle']],
   ]) {
     const article = articles.find((html) => html.includes(`id="${id}"`));
     assert.ok(article, `${name} has its own summary`);
+    assert.ok(text(article).includes(name), `${name} uses its current display name`);
     assert.ok(article.includes(`href="https://github.com/dcaceresc/${repo}"`), `${name} uses the current public source URL`);
     for (const technology of technologies) assert.ok(text(article).includes(technology), `${name}: ${technology}`);
     assert.ok(!/Google Play|validación clínica|clínicamente validada/.test(text(article)), 'no unverified publication or clinical claims');
@@ -106,16 +108,16 @@ test('skills prioritize .NET and connect only documented projects with their sta
   assert.ok(!/Experto|OpenAI|Semantic Kernel|RAG/.test(content), 'no new proficiency or AI claims');
 });
 
-test('SQL skill retains its engines and links the Go terminal client SQLTerm', () => {
+test('SQL skill retains its engines and links the Go terminal client Esquema', () => {
   const sections = [...skills.matchAll(/<section\b[^>]*>[\s\S]*?<\/section>/g)].map(([html]) => html);
   const sql = sections.find((html) => /<h2\b[^>]*>SQL<\/h2>/.test(html));
   assert.ok(sql, 'SQL skill section exists');
   const content = text(sql);
   assert.ok(content.includes('Gestión de bases de datos con SQL Server, MySQL y PostgreSQL.'));
-  assert.ok(content.includes('SQLTerm — Cliente SQL de terminal escrito en Go para SQL Server, MySQL y PostgreSQL.'));
-  const link = sql.match(/<a\b[^>]*href="https:\/\/github\.com\/dcaceresc\/sqlterm"[^>]*>[\s\S]*?<\/a>/)?.[0];
-  assert.ok(link, 'SQLTerm repository linked within the SQL card');
-  assert.ok(text(link).includes('SQLTerm'), 'meaningful link text');
+  assert.ok(content.includes('Esquema — Cliente SQL de terminal escrito en Go para SQL Server, MySQL y PostgreSQL.'));
+  const link = sql.match(/<a\b[^>]*href="https:\/\/github\.com\/dcaceresc\/esquema"[^>]*>[\s\S]*?<\/a>/)?.[0];
+  assert.ok(link, 'Esquema repository linked within the SQL card');
+  assert.ok(text(link).includes('Esquema'), 'meaningful link text');
   if (/target="_blank"/.test(link)) {
     const rel = link.match(/rel="([^"]*)"/)?.[1].split(/\s+/) ?? [];
     assert.ok(rel.includes('noopener') && rel.includes('noreferrer'), 'safe new-tab link');
@@ -138,7 +140,7 @@ test('skills retain the six original cards, statuses and compact layout', () => 
 });
 
 for (const [heading, technologies, repositories, development] of [
-  ['Go', ['Go', 'SQLTerm', 'Pulso'], ['sqlterm', 'pulso'], false],
+  ['Go', ['Go', 'Esquema', 'Pulso', 'Buzón'], ['esquema', 'pulso', 'buzon'], false],
   ['Ionic y Capacitor', ['Ionic', 'Capacitor', 'SPPB Exam'], ['SPPB-Exam'], false],
   ['React y Next.js', ['React', 'Next.js', 'TCG4Fun'], ['tcg4fun'], true],
   ['Supabase y Drizzle', ['Supabase', 'Drizzle', 'PostgreSQL', 'TCG4Fun'], ['tcg4fun'], true],

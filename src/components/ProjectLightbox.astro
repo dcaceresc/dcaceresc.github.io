@@ -1,48 +1,70 @@
----
-/**
- * Visor de imágenes de proyectos.
- * Se incluye una vez por página; amplía cualquier enlace marcado con data-lightbox.
- */
----
-
 <dialog id="project-lightbox" class="eng-lightbox" aria-labelledby="project-lightbox-caption">
   <figure>
     <img id="project-lightbox-image" alt="" width="1200" height="675" />
-    <figcaption id="project-lightbox-caption"></figcaption>
+    <figcaption id="project-lightbox-caption" aria-live="polite"></figcaption>
   </figure>
+  <div class="eng-lightbox-controls" hidden>
+    <button type="button" data-lightbox-previous aria-label="Imagen anterior">←</button>
+    <button type="button" data-lightbox-next aria-label="Imagen siguiente">→</button>
+  </div>
 </dialog>
 
 <script>
-  const dialog = document.getElementById('project-lightbox');
+  import type { ProjectImage } from '../data/projects';
 
-  if (dialog instanceof HTMLDialogElement) {
-    const image = document.getElementById('project-lightbox-image');
-    const caption = document.getElementById('project-lightbox-caption');
-    const triggers = document.querySelectorAll('a[data-lightbox]');
+  const dialog = document.querySelector<HTMLDialogElement>('#project-lightbox');
+  const image = dialog?.querySelector('img');
+  const caption = dialog?.querySelector('figcaption');
+  const controls = dialog?.querySelector<HTMLElement>('.eng-lightbox-controls');
 
-    const close = () => {
-      if (dialog.open) dialog.close();
+  if (dialog && image && caption && controls) {
+    let images: ProjectImage[] = [];
+    let name = '';
+    let current = 0;
+
+    const showImage = () => {
+      const { src, alt } = images[current];
+      image.src = src;
+      image.alt = alt;
+      caption.textContent = images.length > 1
+        ? `${name} (${current + 1} de ${images.length})`
+        : name;
     };
 
-    for (const trigger of triggers) {
+    const move = (step: number) => {
+      current = (current + step + images.length) % images.length;
+      showImage();
+    };
+
+    for (const trigger of document.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]')) {
       trigger.addEventListener('click', (event) => {
-        const href = trigger.getAttribute('href');
-        if (!href || !image || !caption) return;
+        if (!trigger.dataset.images) return;
         event.preventDefault();
-        image.src = href;
-        image.alt = trigger.querySelector('img')?.getAttribute('alt') ?? '';
-        caption.textContent = trigger.getAttribute('data-caption') ?? '';
-        document.documentElement.classList.add('eng-lightbox-open');
+        images = JSON.parse(trigger.dataset.images) as ProjectImage[];
+        name = trigger.dataset.caption ?? '';
+        current = 0;
+        controls.hidden = images.length < 2;
+        showImage();
         dialog.showModal();
+        document.documentElement.classList.add('eng-lightbox-open');
       });
     }
 
+    controls.querySelector('[data-lightbox-previous]')?.addEventListener('click', () => move(-1));
+    controls.querySelector('[data-lightbox-next]')?.addEventListener('click', () => move(1));
+
+    dialog.addEventListener('keydown', (event) => {
+      if (controls.hidden || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+      event.preventDefault();
+      move(event.key === 'ArrowLeft' ? -1 : 1);
+    });
+
     dialog.addEventListener('click', (event) => {
-      if (event.target === dialog) close();
+      if (event.target === dialog) dialog.close();
     });
 
     dialog.addEventListener('close', () => {
-      image?.removeAttribute('src');
+      image.removeAttribute('src');
       document.documentElement.classList.remove('eng-lightbox-open');
     });
   }

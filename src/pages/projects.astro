@@ -1,7 +1,7 @@
 ---
-import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import { projectCases, developmentCases } from "../data/projects";
+import ProjectImages from "../components/ProjectImages.astro";
 import ProjectLightbox from "../components/ProjectLightbox.astro";
 import ArrowUpRight from "../components/ArrowUpRight.astro";
 import GithubIcon from "../components/GithubIcon.astro";
@@ -21,14 +21,8 @@ import "../styles/pages.css";
 
     {projectCases.map((project) => (
       <article id={project.id} class="eng-case">
-        <div class={`eng-case-layout${project.image ? "" : " eng-case-layout--text"}`}>
-          {project.image && (
-            <div class="eng-case-media">
-              <a class="eng-zoom" href={project.image} data-lightbox data-caption={project.name} aria-label={`Ampliar imagen de ${project.name}`}>
-                <Image src={project.image} alt={project.imageAlt ?? project.name} width={450} height={253} />
-              </a>
-            </div>
-          )}
+        <div class={`eng-case-layout${project.images?.length ? "" : " eng-case-layout--text"}`}>
+          <ProjectImages name={project.name} images={project.images} />
           <div class="eng-case-body">
             <div class="eng-case-head">
               <h2>{project.name}</h2>
@@ -74,14 +68,8 @@ import "../styles/pages.css";
       <div class="eng-development">
         {developmentCases.map((project) => (
           <article id={project.id} class="eng-case">
-            <div class={`eng-case-layout${project.image ? "" : " eng-case-layout--text"}`}>
-              {project.image && (
-                <div class="eng-case-media">
-                  <a class="eng-zoom" href={project.image} data-lightbox data-caption={project.name} aria-label={`Ampliar imagen de ${project.name}`}>
-                    <Image src={project.image} alt={project.imageAlt ?? project.name} width={450} height={253} />
-                  </a>
-                </div>
-              )}
+            <div class={`eng-case-layout${project.images?.length ? "" : " eng-case-layout--text"}`}>
+              <ProjectImages name={project.name} images={project.images} />
               <div class="eng-case-body">
                 <div class="eng-case-head">
                   <h3>{project.name}</h3>
