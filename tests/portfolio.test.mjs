@@ -57,11 +57,12 @@ test('technical skill links point directly to their respective GitHub repositori
   const links = [...content.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((match) => match[1]);
   assert.deepEqual(links, [
     'https://github.com/dcaceresc/FakeGundamWikiAPI',
-    'https://github.com/dcaceresc/sqlterm',
+    'https://github.com/dcaceresc/esquema',
     'https://github.com/dcaceresc/BuscaTuHobby',
     'https://github.com/dcaceresc/deckHub',
-    'https://github.com/dcaceresc/sqlterm',
+    'https://github.com/dcaceresc/esquema',
     'https://github.com/dcaceresc/pulso',
+    'https://github.com/dcaceresc/buzon',
     'https://github.com/dcaceresc/SPPB-Exam',
     'https://github.com/dcaceresc/tcg4fun',
     'https://github.com/dcaceresc/tcg4fun',

@@ -1,3 +1,8 @@
+export type ProjectImage = {
+  src: string;
+  alt: string;
+};
+
 export type ProjectCase = {
   id: string;
   name: string;
@@ -8,8 +13,7 @@ export type ProjectCase = {
   scope: string;
   repository: string;
   demo?: string;
-  image?: string;
-  imageAlt?: string;
+  images?: ProjectImage[];
   note?: string;
   status?: string;
 };
@@ -26,20 +30,18 @@ export const projectCases: ProjectCase[] = [
     scope: 'Proyecto educativo con enlace público; no se atribuyen cifras de uso ni disponibilidad garantizada.',
     repository: 'https://github.com/dcaceresc/FakeGundamWikiAPI',
     demo: 'https://fakegundamwikiapi.onrender.com/',
-    image: '/projects/FakeGundamWikiAPI.png',
-    imageAlt: 'FakeGundamWikiAPI',
+    images: [{ src: '/projects/FakeGundamWikiAPI.png', alt: 'FakeGundamWikiAPI' }],
   },
   {
-    id: 'sqlterm',
-    name: 'SQLTerm',
+    id: 'esquema',
+    name: 'Esquema',
     type: 'Herramienta / Terminal',
     summary: 'Consultar bases de datos desde un cliente SQL de terminal para SQL Server, MySQL y PostgreSQL.',
     objective: 'Trabajar con distintos motores de bases de datos sin salir de la terminal.',
     stack: 'Go; SQL Server, MySQL y PostgreSQL',
     scope: 'Cliente de terminal, no una interfaz web.',
-    repository: 'https://github.com/dcaceresc/sqlterm',
-    image: '/projects/SqlTerm.png',
-    imageAlt: 'SQLTerm',
+    repository: 'https://github.com/dcaceresc/esquema',
+    images: [{ src: '/projects/Esquema.png', alt: 'Editor SQL y resultados de una consulta en Esquema' }],
   },
   {
     id: 'sppb-exam',
@@ -50,6 +52,12 @@ export const projectCases: ProjectCase[] = [
     stack: 'Angular, Ionic y Capacitor',
     scope: 'No se atribuyen certificaciones sanitarias ni distribución en tiendas de aplicaciones.',
     repository: 'https://github.com/dcaceresc/SPPB-Exam',
+    images: [
+      { src: '/projects/SPPB1.png', alt: 'Prueba de equilibrio con pies juntos y cronómetro' },
+      { src: '/projects/SPPB2.png', alt: 'Prueba de velocidad de marcha con cronómetro para un recorrido de cuatro metros' },
+      { src: '/projects/SPPB3.png', alt: 'Prueba de levantarse de la silla con cronómetro para cinco repeticiones' },
+      { src: '/projects/SPPB4.png', alt: 'Resultados finales con el puntaje total y el desglose de las tres pruebas' },
+    ],
   },
   {
     id: 'pulso',
@@ -60,8 +68,21 @@ export const projectCases: ProjectCase[] = [
     stack: 'Go, Soloist y Spotify Web API',
     scope: 'Requiere Spotify Premium; depende de las plataformas que Spotify distribuye.',
     repository: 'https://github.com/dcaceresc/pulso',
-    image: '/projects/Pulso.png',
-    imageAlt: 'Pulso',
+    images: [{ src: '/projects/Pulso.png', alt: 'Pulso' }],
+  },
+  {
+    id: 'buzon',
+    name: 'Buzón',
+    type: 'Correo / Terminal',
+    summary: 'Cliente de correo para la terminal con Google Chat integrado.',
+    objective: 'Leer, redactar y enviar correos y acceder a conversaciones de Google Chat desde la terminal.',
+    stack: 'Go y Bubble Tea',
+    scope: 'Fork de Matcha con configuración propia. Google Chat requiere conectar una cuenta mediante OAuth.',
+    repository: 'https://github.com/dcaceresc/buzon',
+    images: [
+      { src: '/projects/Buzon.png', alt: 'Bandeja de entrada de Buzón con carpetas y correos de ejemplo' },
+      { src: '/projects/Buzon-redactar.png', alt: 'Editor de Buzón con un correo de ejemplo y la opción de adjuntar archivos' },
+    ],
   },
 ];
 
@@ -77,8 +98,7 @@ export const developmentCases: ProjectCase[] = [
     stack: '.NET 10 y Angular',
     scope: 'Trabajo en curso, sin demo pública enlazada.',
     repository: 'https://github.com/dcaceresc/BuscaTuHobby',
-    image: '/projects/under-construction.png',
-    imageAlt: 'BuscaTuHobby: proyecto en desarrollo',
+    images: [{ src: '/projects/under-construction.png', alt: 'BuscaTuHobby: proyecto en desarrollo' }],
   },
   {
     id: 'deckhub',
@@ -90,8 +110,7 @@ export const developmentCases: ProjectCase[] = [
     stack: 'Laravel',
     scope: 'Trabajo en curso, sin demo pública enlazada.',
     repository: 'https://github.com/dcaceresc/deckHub',
-    image: '/projects/under-construction.png',
-    imageAlt: 'DeckHub: proyecto en desarrollo',
+    images: [{ src: '/projects/under-construction.png', alt: 'DeckHub: proyecto en desarrollo' }],
   },
   {
     id: 'tcg4fun',

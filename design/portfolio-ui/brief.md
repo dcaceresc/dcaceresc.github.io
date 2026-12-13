@@ -25,7 +25,7 @@ La búsqueda también encontró repositorios públicos como [mldangelo/personal-
 - Mensaje: desarrollo y mantenimiento con .NET y Angular; experiencia en sistemas académicos, clínicos e integración de datos.
 - CTA principal: explorar proyectos. Secundario: llegar a contacto dentro del prototipo.
 - Contacto público: `diego.caceres.c@gmail.com` (texto seleccionable, sin formulario ficticio ni envío de datos).
-- Proyectos: FakeGundamWikiAPI (.NET 10, API REST didáctica); SQLTerm (Go, SQL Server/MySQL/PostgreSQL); SPPB Exam (Angular/Ionic/Capacitor, apoyo a evaluación física); Pulso (Go/Soloist/Spotify Web API, requiere Premium).
+- Proyectos: FakeGundamWikiAPI (.NET 10, API REST didáctica); Esquema (Go, SQL Server/MySQL/PostgreSQL); SPPB Exam (Angular/Ionic/Capacitor, apoyo a evaluación física); Pulso (Go/Soloist/Spotify Web API, requiere Premium); Buzón (Go/Bubble Tea, correo y Google Chat en terminal).
 - En desarrollo: BuscaTuHobby (.NET 10/Angular, comparación de precios de Gunplas/maquetas), DeckHub (Laravel, mazos TCG), TCG4Fun (Next.js/React/Supabase/PostgreSQL/Drizzle, secundario).
 - Trayectoria: Universidad de Chile/FEN, octubre 2021–Actualidad según el sitio; Hospital Clínico Universidad de Chile, agosto 2015–septiembre 2021. No calcular años ni actualizar empleo sin evidencia.
 - Conectar habilidades con proyectos; no porcentajes de dominio, estrellas, usuarios, métricas, premios, clientes, disponibilidad inmediata ni promesas clínicas o de publicación.
@@ -51,7 +51,7 @@ Fondo azul pizarra oscuro, acento cian/menta legible, sans y mono de sistema. Ra
 
 **Archivo:** `03-product-catalog.html` · **Viewport de comparación:** 1440 × 1100.
 
-Composición clara y orientada a explorar proyectos; cabecera compacta, identidad breve y un catálogo dominante de siete proyectos. Tipografía sans de sistema, superficie blanca/azul tenue y un acento azul fuerte. Mezclar tarjeta destacada y grilla de casos, sin estadísticas decorativas ni pantallas falsas. Filtros locales reales con botones `data-filter="todos|backend|terminal|movil|web"`, `aria-pressed`, contenedor accesible y contador `role="status"`. Cada tarjeta usa `data-category` con uno o varios términos; Terminal muestra SQLTerm y Pulso. Usar `[hidden] { display: none !important; }`. Details/anchors sirven para abrir fichas, sin acciones de red ficticias.
+Composición clara y orientada a explorar proyectos; cabecera compacta, identidad breve y un catálogo dominante de ocho proyectos. Tipografía sans de sistema, superficie blanca/azul tenue y un acento azul fuerte. Mezclar tarjeta destacada y grilla de casos, sin estadísticas decorativas ni pantallas falsas. Filtros locales reales con botones `data-filter="todos|backend|terminal|movil|web"`, `aria-pressed`, contenedor accesible y contador `role="status"`. Cada tarjeta usa `data-category` con uno o varios términos; Terminal muestra Esquema, Pulso y Buzón. Usar `[hidden] { display: none !important; }`. Details/anchors sirven para abrir fichas, sin acciones de red ficticias.
 
 **Ventaja:** muestra amplitud y permite ir a los proyectos pertinentes. **Costo:** la biografía y la escritura tienen menos peso inicial. **Referencia conceptual:** trabajo/craft de Rauno y categorías reconocibles de Josh, sin copiar sus componentes.
 

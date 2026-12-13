@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import type { ProjectImage } from '../data/projects';
+
+interface Props {
+  name: string;
+  images?: ProjectImage[];
+}
+
+const { name, images = [] } = Astro.props;
+const firstImage = images[0];
+---
+
+{firstImage && (
+  <div class="eng-case-media">
+    <a
+      class="eng-zoom"
+      href={firstImage.src}
+      data-lightbox
+      data-caption={name}
+      data-images={JSON.stringify(images)}
+      aria-label={`Ampliar imagen de ${name}`}
+    >
+      <Image src={firstImage.src} alt={firstImage.alt} width={450} height={253} />
+    </a>
+  </div>
+)}
