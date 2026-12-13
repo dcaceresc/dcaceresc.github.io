@@ -66,7 +66,7 @@ test('ninguna página del portafolio conserva un enlace a /blog', () => {
   }
 });
 
-test('la cabecera compartida lleva «Escritura» al sitio editorial y conserva la navegación', () => {
+test('la cabecera compartida enlaza «En el camino» y conserva la navegación', () => {
   const routes = { 'index.html': '/' };
   for (const route of ['projects', 'work-experience', 'skills', 'contact']) routes[`${route}/index.html`] = `/${route}`;
   for (const [page, own] of Object.entries(routes)) {
@@ -77,7 +77,7 @@ test('la cabecera compartida lleva «Escritura» al sitio editorial y conserva l
       ['/', '/projects', '/work-experience', '/skills', '/contact'], page);
     assert.equal([...html.matchAll(/aria-current="page"/g)].length, 1, `${page}: una sección vigente`);
     assert.match(html, new RegExp(`<a href="${own}"[^>]*aria-current="page"`), page);
-    const writing = [...html.matchAll(/<a\b([^>]*)>\s*Escritura\s*<\/a>/g)];
+    const writing = [...html.matchAll(/<a\b([^>]*)>\s*En el camino\s*<\/a>/g)];
     assert.equal(writing.length, 1, `${page}: acceso secundario único`);
     assert.match(writing[0][1], /href="https:\/\/dcaceresc\.github\.io\/en-el-camino\/"/, page);
     assert.doesNotMatch(writing[0][1], /aria-current/, `${page}: ya no es una sección del portafolio`);

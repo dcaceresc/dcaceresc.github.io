@@ -32,7 +32,7 @@ test('one authoritative nav keeps five primary routes and marks writing as secon
     assert.deepEqual(links.map((attrs) => attrs.match(/href="([^"]+)"/)[1]), routes, page);
     const active = links.filter((attrs) => attrs.includes('aria-current="page"'));
     assert.equal(active.length, 1, page);
-    const writing = [...html.matchAll(/<a\b([^>]*)>\s*Escritura\s*<\/a>/g)];
+    const writing = [...html.matchAll(/<a\b([^>]*)>\s*En el camino\s*<\/a>/g)];
     assert.equal(writing.length, 1, `${page}: secondary writing access`);
     assert.match(writing[0][1], /href="https:\/\/dcaceresc\.github\.io\/en-el-camino\/"/, `${page}: writing lives on its own site`);
     assert.match(writing[0][1], /aria-label="Escritura: En el camino, publicación editorial personal"/, page);
